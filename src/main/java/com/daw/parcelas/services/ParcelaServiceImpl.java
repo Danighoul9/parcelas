@@ -52,13 +52,6 @@ public class ParcelaServiceImpl implements ParcelaService {
                 .sum();
     }
 
-    //EXTRA 2: Filtrar parcelas por tipo de cultivo
-    @Override
-    public List<Parcela> filtrarPorCultivo(TipoCultivo tipo) {
-        // Devolvemos solo las parcelas que coinciden con el tipo buscado.
-        return ParcelaRepository.findByTipoCultivo(tipo);
-    }
-
     //EXTRA 3: Listar parcelas ordenadas por nombre
     @Override
     public List<Parcela> listarOrdenadas() {
