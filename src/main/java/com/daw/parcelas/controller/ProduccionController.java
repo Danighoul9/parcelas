@@ -19,8 +19,7 @@ public class ProduccionController {
 
     private final ProduccionServiceImpl produccionService;
 
-    public ProduccionController(
-            ProduccionServiceImpl produccionService) {
+    public ProduccionController(ProduccionServiceImpl produccionService) {
         this.produccionService = produccionService;
     }
 

@@ -45,12 +45,6 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
-    public List<Sensor> getAllSensorsTemperatura() {
-        logger.debug("Obteniendo todos los sensores de temperatura");
-        return sensorRepository.findAllByTipoEquals(TipoSensor.TEMPERATURA);
-    }
-
-    @Override
     public void saveSensor(Sensor sensor) {
         sensorRepository.save(sensor);
     }
