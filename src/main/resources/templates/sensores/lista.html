@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Panel')}">
+    <title>Panel | AgroMonitor</title>
+</head>
+<body>
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<div class="agro-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('sensores')}"></aside>
+
+    <main class="agro-main" id="contenido">
+        <div class="agro-contenido">
+            <div th:replace="~{fragments/layout :: header-main('Sensores')}"></div>
+
+            <div class="row g-4">
+                <div class="col-12">
+                <div class="py-4">
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+                        <div class="d-flex align-items-center gap-3">
+                            <h1 class="mb-0">Sensores</h1>
+                            <a th:href="@{/sensors/new}" class="btn btn-success" aria-label="Añadir sensor">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                     fill="currentColor" class="bi bi-plus" viewBox="0 0 16 16">
+                                    <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4"/>
+                                </svg>
+                                Add sensor
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <form th:action="@{/sensors}" method="get" class="row g-3 align-items-end">
+                            <div class="col-sm-6 col-lg-4">
+                                <label for="q" class="form-label">Buscar</label>
+                                <input type="text" class="form-control" id="q" name="q" th:value="${q}" placeholder="Nombre del sensor">
+                            </div>
+                            <div class="col-sm-4 col-lg-3">
+                                <label for="tipo" class="form-label">Tipo</label>
+                                <select class="form-control" id="tipo" name="tipo">
+                                    <option value="TODOS">Todos</option>
+                                    <option th:each="t : ${tipos}" th:value="${t}" th:text="${t}"
+                                            th:selected="${t.toString() == tipo}"></option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search me-1"></i>Buscar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <table id="resultados" th:fragment="tabla-sensores"
+                       class="table table-hover align-middle mb-3 table-agro"
+                       style="table-layout: fixed;">
+                    <colgroup>
+                        <col style="width: 18%;">
+                        <col style="width: 15%;">
+                        <col style="width: 15%;">
+                        <col style="width: 12%;">
+                        <col style="width: 12%;">
+                        <col style="width: 12%;">
+                        <col style="width: 14%;">
+                    </colgroup>
+                    <thead>
+                    <tr>
+                        <th>NOMBRE</th>
+                        <th>TIPO</th>
+                        <th>MODELO</th>
+                        <th>ESTADO</th>
+                        <th>LATITUD</th>
+                        <th>LONGITUD</th>
+                        <th>ACCIONES</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="sensor : ${sensors}">
+                        <td>
+                            <a th:href="@{/sensors/{id}(id=${sensor.getId()})}"
+                               th:text="${sensor.getName()}"
+                               class="enlace-cultivo fw-semibold text-decoration-none"></a>
+                        </td>
+                        <td><span class="badge bg-success text-white" th:text="${sensor.getTipo()}"></span></td>
+                        <td th:text="${sensor.getModel()}"></td>
+                        <td th:text="${sensor.getEstado()}"></td>
+                        <td th:text="${sensor.getLatitud()}"></td>
+                        <td th:text="${sensor.getLongitud()}"></td>
+                        <td class="text-center">
+                            <a class="btn btn-outline-warning btn-sm" aria-label="Editar sensor"
+                               th:href="@{/sensors/update/{id}(id=${sensor.getId()})}">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-pencil" viewBox="0 0 16 16">
+                                    <path d="M12.146.146a.5.5 0 0 1 .708 0l3 3a.5.5 0 0 1 0 .708l-10 10a.5.5 0 0 1-.168.11l-5 2a.5.5 0 0 1-.65-.65l2-5a.5.5 0 0 1 .11-.168zM11.207 2.5 13.5 4.793 14.793 3.5 12.5 1.207zm1.586 3L10.5 3.207 4 9.707V10h.5a.5.5 0 0 1 .5.5v.5h.5a.5.5 0 0 1 .5.5v.5h.293zm-9.761 5.175-.106.106-1.528 3.821 3.821-1.528.106-.106A.5.5 0 0 1 5 12.5V12h-.5a.5.5 0 0 1-.5-.5V11h-.5a.5.5 0 0 1-.468-.325"/>
+                                </svg>
+                            </a>
+                            <!-- Botón de eliminar con modal -->
+                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                    th:data-url="@{/sensors/delete/{id}(id=${sensor.id})}"
+                                    th:data-nombre="${sensor.name}" aria-label="Eliminar sensor">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                     fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
+                                </svg>
+                            </button>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </div>
+    </main>
+</div>
+
+<!-- Modal de confirmación de eliminación con script proporcionado por el profesor -->
+<div th:replace="~{fragments/layout :: modalEliminar}"></div>
+<script>
+    const modalEliminar = document.getElementById("modalEliminar");
+
+    if (modalEliminar) {
+        modalEliminar.addEventListener("show.bs.modal", (evento) => {
+            const boton = evento.relatedTarget;
+
+            modalEliminar.querySelector("#modalEliminarForm").action =
+                boton.dataset.url;
+
+            modalEliminar.querySelector("#modalEliminarNombre").textContent =
+                boton.dataset.nombre;
+        });
+    }
+</script>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+
+</body>
+</html>

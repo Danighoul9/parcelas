@@ -10,10 +10,14 @@ public interface ParcelaService {
     Parcela buscarPorId(Long id);
     Parcela guardar(Parcela parcela);
     void eliminar(Long id);
+    long contar();
     // EXTRA 1: Calcula la superficie total de todas las parcelas
-    double calcularSuperficieTotal();
-    //EXTRA 2: Filtrar parcelas por tipo de cultivo
-    List<Parcela> filtrarPorCultivo(TipoCultivo tipo);
+    double calcularSuperficieTotal(List<Parcela> parcelas);
+
     //EXTRA 3: Listar parcelas ordenadas por nombre
     List<Parcela> listarOrdenadas();
+
+    // Para el filtrado de parcelas por nombre y tipo de cultivo
+    List<Parcela> filtrarParcelasPorNombreYTipo(String nombre, String tipo);
+
 }

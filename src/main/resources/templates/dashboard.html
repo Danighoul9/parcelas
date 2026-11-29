@@ -1,36 +1,67 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Panel')}"></head>
-<body>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
 
-<nav th:replace="~{fragments/layout :: navbar}"></nav>
+  <head th:replace="~{fragments/layout :: head('Panel')}">
+    <title>Panel | AgroMonitor</title>
+  </head>
 
-<div class="d-flex">
-    <aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside>
+  <body>
 
-    <main class="app-main flex-grow-1 p-3 p-lg-4">
+    <header th:replace="~{fragments/layout :: navbar}"></header>
 
-        <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-2">
-            <div>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb"><li class="breadcrumb-item active">Panel</li></ol>
-                </nav>
-                <h1>Panel general</h1>
+      <div class="agro-shell" >
+
+        <aside th:replace="~{fragments/layout :: sidebar('panel')}"></aside>
+
+        <main class="agro-main" id="contenido">
+          <div class="agro-contenido">
+
+            <div th:replace="~{fragments/layout :: header-main('Dashboard')}"></div>
+
+            <div class="row g-4" th:with="ha=${#numbers.formatDecimal(superficieTotal, 1, 'POINT', 2, 'COMMA')} + ' ha',
+                                          kg=${#numbers.formatDecimal(kilosTotales, 1, 'POINT', 2, 'COMMA')} + ' kg'">
+
+              <div th:replace="~{fragments/comunes :: tarjeta('Parcelas', ${totalParcelas}, 'bi-map', 'success')}"></div>
+              <div th:replace="~{fragments/comunes :: tarjeta('Superficie total', ${ha}, 'bi-bounding-box', 'primary')}"></div>
+              <div th:replace="~{fragments/comunes :: tarjeta('Kilos producidos', ${kg}, 'bi-basket3', 'warning')}"></div>
+              <div th:replace="~{fragments/comunes :: tarjeta('Calidad Extra', ${totalExtra}, 'bi-star', 'success')}"></div>
+              <div th:replace="~{fragments/comunes :: tarjeta('Calidad Primera', ${totalPrimera}, 'bi-award', 'primary')}"></div>
+              <div th:replace="~{fragments/comunes :: tarjeta('Calidad Segunda', ${totalSegunda}, 'bi-box', 'warning')}"></div>
+
+              <section class="mt-4">
+                <h2 class="h4 mb-3">Últimas 5 producciones</h2>
+
+                <div class="table-responsive">
+                  <table class="table">
+                    <thead>
+                      <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Fecha</th>
+                        <th>Calidad</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr th:each="produccion : ${ultimas}">
+                        <td th:text="${produccion.producto}">Producto</td>
+                        <td th:text="|${produccion.cantidadKg} kg|">0 kg</td>
+                        <td th:text="${produccion.fechaRecoleccion}">Fecha</td>
+                        <td th:text="${produccion.calidad}">Calidad</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             </div>
-            <span class="text-secondary small">
-        <i class="bi bi-clock me-1"></i>Actualizado:
-        <span th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy HH:mm')}">09/11/2026 19:40</span>
-      </span>
-        </div>
 
-        <div class="row g-3">
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
 
-        </div>
+          </div>
+        </main>
 
-        <footer th:replace="~{fragments/layout :: footer}"></footer>
-    </main>
-</div>
+      </div>
 
-<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
-</body>
+    <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+
+  </body>
 </html>

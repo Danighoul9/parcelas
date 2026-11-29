@@ -1,32 +1,24 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/layout :: head('Panel')}"></head>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('Panel')}">
+    <title>Panel | AgroMonitor</title>
+</head>
+
 <body>
 
-<nav th:replace="~{fragments/layout :: navbar}"></nav>
+<header th:replace="~{fragments/layout :: navbar}"></header>
 
-<div class="d-flex">
-    <aside th:replace="~{fragments/layout :: sidebar('dashboard')}"></aside>
+<div class="agro-shell" >
 
-    <main class="app-main flex-grow-1 p-3 p-lg-4">
+    <aside th:replace="~{fragments/layout :: sidebar('parcelas')}"></aside>
 
-        <div class="page-header d-flex flex-wrap justify-content-between align-items-end gap-2">
-            <div>
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb"><li class="breadcrumb-item active">Panel</li></ol>
-                </nav>
-                <h1>Panel general</h1>
-            </div>
-            <span class="text-secondary small">
-                <i class="bi bi-clock me-1"></i>Actualizado:
-                <span th:text="${#temporals.format(#temporals.createNow(), 'dd/MM/yyyy HH:mm')}">09/11/2026 19:40</span>
-            </span>
-        </div>
+    <main class="agro-main" id="contenido">
+        <div class="agro-contenido">
 
-        <div class="row g-3">
-
-            <div class="container mt-3">
-
+            <div th:replace="~{fragments/layout :: header-main('Parcelas')}"></div>
+            <div class="row g-4">
+                <div class="col-12">
                 <div class="py-4">
                     <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
                         <div class="d-flex align-items-center gap-3">
@@ -38,54 +30,70 @@
                                 Add Parcela
                             </a>
                         </div>
-                        <!-- Se añade superficie total al html con bootstrap -->
-                        <p class="d-inline-block bg-warning text-dark rounded-3 p-3 mb-0">
-                            Superficie total:
-                            <strong>
-                                <span th:text="${superficieTotal}"></span> ha
-                            </strong>
-                        </p>
                     </div>
                 </div>
 
-                <table class="table table-hover align-middle mb-3 parcela-table"
+                <!-- Parte de filtrado y busquedad igual que en sensores -->
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <form th:action="@{/parcelas}" method="get" class="row g-3 align-items-end">
+                            <div class="col-sm-6 col-lg-4">
+                                <label for="q" class="form-label">Buscar</label>
+                                <input type="text" class="form-control" id="q" name="q" th:value="${q}" placeholder="Nombre de la parcela">
+                            </div>
+                            <div class="col-sm-4 col-lg-3">
+                                <label for="tipo" class="form-label">Tipo</label>
+                                <select class="form-control" id="tipo" name="tipo">
+                                    <option value="TODOS">Todos</option>
+                                    <option th:each="t : ${tipos}" th:value="${t}" th:text="${t}"
+                                            th:selected="${t.toString() == tipo}"></option>
+                                </select>
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="bi bi-search me-1"></i>Buscar
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <table class="table table-hover align-middle mb-3 table-agro"
                        style="table-layout: fixed;">
-                    <!-- Hemos puesto el width tanto en esta tabla como en al de als parcelas para que no se descuadrasen
-                         los nombres y la información-->
                     <colgroup>
-                        <col style="width: 23%;">
-                        <col style="width: 23%;">
-                        <col style="width: 23%;">
+                        <col style="width: 16%;">
                         <col style="width: 17%;">
-                        <col style="width: 14%;">
+                        <col style="width: 18%;">
+                        <col style="width: 10%;">
+                        <col style="width: 18%;">
                     </colgroup>
+
                     <thead class="table-success">
                     <tr>
-                        <th>Nombre</th>
-                        <th>Ubicación</th>
-                        <th>Superficie</th>
-                        <th>Tipo</th>
-                        <th>Acciones</th>
+                        <th>NOMBRE</th>
+                        <th>TIPO</th>
+                        <th>UBICACIÓN</th>
+                        <th>SUPERFICIE</th>
+                        <th>ACCIONES</th>
                     </tr>
                     </thead>
                     <tbody>
                     <tr th:each="parcela : ${parcelas}">
-                        <td> <a th:href="@{/parcelas/{id}(id=${parcela.getId()})}"
-                                th:text="${parcela.getNombre()}"
-                                class="text-success fw-bold text-decoration-none"> </a>
-                            <!--Hemos cambiado esta parte para que no tenga decoracion el texto y salga en negrita de ahi el bold -->
+                        <td>
+                            <a th:href="@{/parcelas/{id}(id=${parcela.getId()})}"
+                               th:text="${parcela.getNombre()}"
+                               class="enlace-cultivo fw-semibold text-decoration-none"></a>
+                        </td>
+                        <td>
+                            <span class="badge bg-success text-white" th:text="${parcela.getTipoCultivo()}"></span>
                         </td>
                         <td th:text="${parcela.getUbicacion()}"></td>
                         <td>
                             <span th:text="${parcela.getSuperficie()}"></span> ha
                         </td>
-                        <td> <span class="badge bg-success text-white" th:text="${parcela.getTipoCultivo()}"> </span> </td>
-                        <!-- Hemos añadido un badge para que el tipo de cultivo salga en un recuadro verde y con letras blancas -->
-                        <td>
-
+                        <td class="text-center">
                             <a th:href="@{/parcelas/{id}/editar(id=${parcela.id})}">
                                 <button class="btn btn-outline-warning btn-sm" aria-label="Editar parcela">
-                                    <!-- Hemos puesto un lapiz en color amarillo -->
                                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
                                          fill="currentColor" viewBox="0 0 16 16">
                                         <path d="M12.854.146a.5.5 0 0 1 .707 0l2.293 2.293a.5.5 0 0 1 0 .707l-9.5
@@ -95,28 +103,58 @@
                                 </button>
                             </a>
 
-                            <!-- Formulario POST de eliminación con confirmación -->
-                            <form th:action="@{/parcelas/eliminar/{id}(id=${parcela.id})}" method="post"
-                                  onsubmit="return confirm('¿Seguro que quieres eliminar esta parcela?');" style="display:inline;">
-                                <button type="submit" class="btn btn-outline-danger btn-sm" aria-label="Eliminar parcela">
-                                    <!-- Aqui hemos optado por solo poner el iconito de papelera en rojo -->
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
-                                        <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
-                                    </svg>
-                                </button>
-                            </form>
+                            <!-- Botón de eliminar con modal -->
+                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#modalEliminar"
+                                    th:data-url="@{/parcelas/eliminar/{id}(id=${parcela.id})}"
+                                    th:data-nombre="${parcela.nombre}" aria-label="Eliminar parcela">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
+                                     fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06m6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528M8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5"/>
+                                </svg>
+                            </button>
                         </td>
                     </tr>
                     </tbody>
+                    <tfoot class="table-success">
+                    <tr>
+                        <td></td>
+                        <td></td>
+                        <td class="fw-bold text-white">Superficie total:</td>
+                        <td class="fw-bold text-white">
+                            <span th:text="${superficieTotal}"></span> ha
+                        </td>
+                        <td></td>
+                    </tr>
+                    </tfoot>
                 </table>
+                </div>
             </div>
 
-        </div>
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
 
-        <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </div>
     </main>
+
 </div>
 
+<!-- Modal de confirmación de eliminación con script proporcionado por el profesor -->
+<div th:replace="~{fragments/layout :: modalEliminar}"></div>
+<script>
+    const modalEliminar = document.getElementById("modalEliminar");
+
+    if (modalEliminar) {
+        modalEliminar.addEventListener("show.bs.modal", (evento) => {
+            const boton = evento.relatedTarget;
+
+            modalEliminar.querySelector("#modalEliminarForm").action =
+                boton.dataset.url;
+
+            modalEliminar.querySelector("#modalEliminarNombre").textContent =
+                boton.dataset.nombre;
+        });
+    }
+</script>
 <th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+
 </body>
 </html>
