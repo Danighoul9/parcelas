@@ -1,20 +1,20 @@
 # Práctica Parcela
-Práctica de la UD3: trabajo en pareja con Git sobre parcelas
+Práctica trabajo en pareja con Git sobre parcelas
 ## Autores
 - Personas: 
   - Daniel Díaz Campoy 
   - Mirian Gonzalez Rodríguez
-# Gestión de Parcelas
+# Gestión de Parcelas, Sensores y Producciones
 
-Aplicación web desarrollada con Spring Boot para gestionar parcelas agrícolas.
+Aplicación web desarrollada con Spring Boot para gestionar parcelas agrícolas, sensores y producciones.
 
-Permite:
+La aplicación permite:
 
-- Listar parcelas ordenadas alfabéticamente por nombre.
-- Consultar el detalle de una parcela.
-- Crear, editar y eliminar parcelas.
-- Filtrar parcelas por tipo de cultivo.
-- Calcular la superficie total.
+- Consultar, crear, editar y eliminar parcelas, y filtrarlas por nombre y tipo de cultivo.
+- Consultar, crear, editar y eliminar sensores, y filtrarlos por nombre y tipo.
+- Registrar y consultar producciones, filtrarlas por producto y calidad, y ver sus datos de detalle.
+- Consultar un panel con el resumen de parcelas y producciones, incluido el historial de las cinco producciones más recientes.
+- Validar los datos introducidos en los formularios y confirmar las operaciones de borrado.
 
 ## Autores
 
@@ -71,48 +71,57 @@ Ejecutar la clase `ParcelasApplication` desde IntelliJ o utilizar Gradle:
 
 
 Después, abrir en el navegador:  
-`http://localhost:8080/parcelas`
+`http://localhost:8080/`
 
 ## Endpoints
 
+Los filtros reciben parámetros de consulta opcionales. Si no se indican, se muestran todos los registros.
+
 | Método | Ruta | Función |
 | :--- | :--- | :--- |
-| `GET` | `/parcelas` | Lista las parcelas ordenadas por nombre |
-| `GET` | `/parcelas/{id}` | Muestra el detalle de una parcela |
+| `GET` | `/` | Muestra el panel con el resumen y las últimas producciones |
+
+### Parcelas
+
+| Método | Ruta | Función |
+| :--- | :--- | :--- |
+| `GET` | `/parcelas?q={nombre}&tipo={tipo}` | Lista y filtra parcelas por nombre y tipo de cultivo |
 | `GET` | `/parcelas/nueva` | Abre el formulario para crear una parcela |
 | `POST` | `/parcelas` | Crea o actualiza una parcela |
-| `POST` | `/parcelas/eliminar/{id}` | Elimina una parcela |
-| `GET` | `/parcelas/cultivo/{tipo}` | Filtra por tipo de cultivo |
+| `GET` | `/parcelas/{id}` | Muestra el detalle de una parcela |
 | `GET` | `/parcelas/{id}/editar` | Abre el formulario para editar una parcela |
+| `POST` | `/parcelas/eliminar/{id}` | Elimina una parcela |
 
-## Fallos
+### Sensores
 
-- **Título del formulario al editar:** Al editar una parcela funciona todo correctamente pero el titulo pone *"Nueva Parcela"* no hemos sabido cambiarlo a *"Editar Parcela"*.
+| Método | Ruta | Función |
+| :--- | :--- | :--- |
+| `GET` | `/sensors?q={nombre}&tipo={tipo}` | Lista y filtra sensores por nombre y tipo |
+| `GET` | `/sensors/new` | Abre el formulario para crear un sensor |
+| `POST` | `/sensors` | Crea o actualiza un sensor |
+| `GET` | `/sensors/{id}` | Muestra el detalle de un sensor |
+| `GET` | `/sensors/update/{id}` | Abre el formulario para editar un sensor |
+| `POST` | `/sensors/delete/{id}` | Elimina un sensor |
 
-- **Uso de la función de filtrado:** Esto no es un fallo, pero por si alguien no sabe como usar el filtrar, no hay ningun boton ni nada para filtrar, simplemente en la url de nuestro navegador debemos filtrar a nuestro gusto ejemplo: `http://localhost:8080/parcelas/cultivo/OLIVAR`).
+### Producciones
 
-## Preguntas EXTRAS del profesor
-- -----------------------------RESPONDE DANI-------------------------------
-- **Explicad el recorrido completo de la petición GET /parcelas/2 , nombrando las clases y métodos por los que pasa.**
-RESPUESTA: La petición GET /parcelas/2 llega al controlador ParcelaController, que tiene un método que se llma @GetMapping("/parcelas/{id}"). 
-Este método luego llamaría al servicio ParcelaService para obtener la parcela con el id 2. 
-El servicio utiliza el repositorio ParcelaRepository para tener acceso a la BD y de esa manera encuentra la parcela correspondiente. 
-Por ultimo, el controlador devuelve la vista detalle.html con los datos de la parcela con el id que anteriormente le hayamos indicado.
-- **¿Por qué el servicio tiene una interfaz y una implementación? ¿Por qué el controlador no usa directamente el repositorio?**
-Porque el servicio es como si fuera un intermediario entre el controlador y el repositorio. La segunda pregunta no la respondo porque no la entiendo, lo siento.
-- -----------------------------RESPONDE MIRIAN----------------------------
-- **¿Por qué eliminar se hace con un formulario POST y no con un enlace?**
-  Eliminar se hace con un formulario POST porque borra datos y modifica la base de datos. Un enlace utiliza GET, que debería servir solo para consultar información, no para eliminarla.
+| Método | Ruta | Función |
+| :--- | :--- | :--- |
+| `GET` | `/producciones?producto={producto}&calidad={calidad}` | Lista y filtra producciones por producto y calidad |
+| `GET` | `/producciones/nueva` | Abre el formulario para registrar una producción |
+| `POST` | `/producciones` | Crea o actualiza una producción |
+| `GET` | `/producciones/{id}` | Muestra el detalle de una producción |
+| `GET` | `/producciones/{id}/editar` | Abre el formulario para editar una producción |
+| `POST` | `/producciones/eliminar/{id}` | Elimina una producción |
 
-- **¿Qué pasaría si quitarais @Enumerated(EnumType.STRING) de la entidad?**
-  Si quitamos @Enumerated(EnumType.STRING) el tipo de cultivo se guardaría como un número, esto puede causar errores y pegarnos un petardazo.
+Ejemplos de filtros: `/parcelas?q=olivar&tipo=OLIVAR`, `/sensors?tipo=HUMEDAD` y `/producciones?producto=ACEITUNA&calidad=EXTRA`. Los valores disponibles dependen de las opciones de cada formulario.
 
 ## Trabajo realizado
 
 El proyecto se desarrolló en pareja utilizando GitHub y haciendo PR (pull request por cada commit and push que haciamos hacia el develop)
 
 ### Daniel Díaz Campoy
-
+#### Parte 1
 - **Modelos y Datos:**
   - Creación del enumerado `TipoCultivo` con etiquetas.
   - Definición de la entidad JPA `Parcela` con sus anotaciones.
@@ -125,8 +134,22 @@ El proyecto se desarrolló en pareja utilizando GitHub y haciendo PR (pull reque
   - Cálculo de la superficie total (`calcularSuperficieTotal()` en servicio, controlador y vista).
   - Consulta y ordenación alfabética por nombre (`findAllByOrderByNombreAsc()`).
 
-### Mirian González Rodríguez
+#### Parte 2
+- **Preparación y diseño de la aplicación:**
+  - Preparacion del proyecto trayendo sensores de la otra practica, añadiendo un nuevo layout y css y un nuevo fragmento comunes.html
+  - Implementación del modo claro como ampliación.
+- **Parcelas y sensores:**
+  - Actualización de los filtros para buscar por texto y tipo mediante parámetros `RequestParam`.
+  - Incorporación de un modal de confirmación antes de borrar registros.
+- **Producciones y panel:**
+  - Validación de los datos de producción y creación de sus vistas para listar, consultar, crear y editar.
+  - Presentación de las cinco producciones más recientes en el panel usando Bootstrap.
+- **Mensajes:**
+  - Creación de los archivos `messages.properties` para los textos de la aplicación.
 
+
+### Mirian González Rodríguez
+#### Parte 1
 - **Servicio:**
   - Definición de la interfaz `ParcelaService`.
   - Implementación en `ParcelaServiceImpl` (incluyendo gestión de excepciones 404).
@@ -137,3 +160,15 @@ El proyecto se desarrolló en pareja utilizando GitHub y haciendo PR (pull reque
 - **Extras de ampliación 2 y 4:**
   - Filtrado de parcelas por tipo de cultivo (`findByTipoCultivo()`, ruta `@GetMapping("/cultivo/{tipo}")` y botones de filtro).
   - Edición de parcelas existentes (`@GetMapping("/{id}/editar")` y campo oculto `id` en el formulario).
+
+#### Parte 2
+- **Sensores y parcelas:**
+  - Incorporación de validaciones en las entidades de parcela y sensor.
+- **Producciones:**
+  - Creación de la entidad `Produccion` y de su filtrado por producto y calidad mediante parámetros `RequestParam`.
+  - Implementación del recuento de producciones por calidad y de la consulta de las cinco producciones más recientes.
+- **Panel de inicio:**
+  - Implementación de `InicioController` y de los datos mostrados en `dashboard.html`.
+  - Incorporación del recuento de parcelas y de las estadísticas de producción en el panel.
+- **Mensajes:**
+  - Creación de los archivos `messages.properties` en colaboración con Daniel.
