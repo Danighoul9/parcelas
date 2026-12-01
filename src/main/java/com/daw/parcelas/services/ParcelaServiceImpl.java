@@ -5,10 +5,11 @@ import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.repository.ParcelaRepository;
 import com.daw.parcelas.exceptions.RecursoNoEncontradoException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 @Service
-
+@Transactional(readOnly = true)
 public class ParcelaServiceImpl implements ParcelaService {
     private final ParcelaRepository ParcelaRepository;
 
@@ -33,12 +34,14 @@ public class ParcelaServiceImpl implements ParcelaService {
 
     //Guarda una parcela en la base de datos
     @Override
+    @Transactional
     public Parcela guardar(Parcela parcela) {
         return ParcelaRepository.save(parcela);
     }
 
     //Elimina una parcela por su ID
     @Override
+    @Transactional
     public void eliminar(Long id) {
         ParcelaRepository.deleteById(id);
 
