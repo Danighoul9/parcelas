@@ -7,6 +7,9 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import jakarta.validation.constraints.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Entity(name = "sensors")
 @Getter
@@ -44,5 +47,23 @@ public class Sensor {
     @NotNull(message = "{sensor.longitud.obligatoria}")
     private Double longitud;
 
+
+    // Relacion ManyToOne con la clase Parcela
+    @NotNull(message = "{sensor.parcela.obligatoria}")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parcela_id", nullable = false)
+    private Parcela parcela;
+
+
+    // Atributo codigo con validaciones y restricciones
+    @NotBlank(message = "{sensor.codigo.obligatorio}")
+    @Size(max = 20, message = "{sensor.codigo.longitud}")
+    @Column(nullable = false, unique = true, length = 20)
+    private String codigo;
+
+
+    // Relacion OneToMany con la clase Lectura
+    @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Lectura> lecturas;
 
 }
