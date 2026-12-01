@@ -53,4 +53,9 @@ public class SensorServiceImpl implements SensorService {
     public void deleteSensorById(Long id) {
         sensorRepository.deleteById(id);
     }
+
+    @Override
+    public List<Sensor> getSensorsByParcelaId(Long parcelaId) {
+        return sensorRepository.findByParcelaIdOrderByCodigoAsc(parcelaId);
+    }
 }

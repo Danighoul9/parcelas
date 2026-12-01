@@ -42,6 +42,11 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
+    public List<Produccion> getByParcelaId(Long parcelaId) {
+        return produccionRepository.findByParcelaIdOrderByFechaRecoleccionDesc(parcelaId);
+    }
+
+    @Override
     public double calcularTotalKilos(List<Produccion> producciones) {
         return producciones.stream()
                 .mapToDouble(Produccion::getCantidadKg)

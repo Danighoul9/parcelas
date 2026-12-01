@@ -12,4 +12,6 @@ public interface SensorService {
     Sensor getSensorById(Long id);
     void saveSensor(Sensor sensor);
     void deleteSensorById(Long id);
+    List<Sensor> getSensorsByParcelaId(Long parcelaId);
+
 }

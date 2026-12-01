@@ -10,6 +10,7 @@ public interface ProduccionService {
     Produccion buscarPorId(Long id);
     Produccion guardar(Produccion produccion);
     void eliminar(Long id);
+    List<Produccion> getByParcelaId(Long parcelaId);
 
     // Métodos para contar producciones por calidad y obtener las últimas
     long contarPorCalidad(Calidad calidad);
