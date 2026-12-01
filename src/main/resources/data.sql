@@ -1,45 +1,66 @@
+-- Parcela
 INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-    VALUES ('Los Llanos', 'Cuevas del Almanzora', 12.50, 'OLIVAR');
-
-INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-    VALUES ('Cortijo Alto', 'Huércal-Overa', 8.75, 'ALMENDRO');
+VALUES ('Los Llanos', 'Cuevas del Almanzora', 12.50, 'OLIVAR');
 
 INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-    VALUES ('El Saltador', 'Pulpí', 3.20, 'LECHUGAS');
+VALUES ('Cortijo Alto', 'Huércal-Overa', 8.75, 'ALMENDRO');
 
 INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-    VALUES ('Vega del Antas', 'Vera', 5.00, 'CITRICOS');
+VALUES ('El Saltador', 'Pulpí', 3.20, 'LECHUGAS');
 
 INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-    VALUES ('Loma de Zurgena', 'Zurgena', 15.30, 'PISTACHO');
+VALUES ('Vega del Antas', 'Vera', 5.00, 'CITRICOS');
+
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
+VALUES ('Loma de Zurgena', 'Zurgena', 15.30, 'PISTACHO');
+
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
+VALUES ('La Ballabona', 'Antas', 4.10, 'VINEDO');
+
+-- Sensores
+INSERT INTO sensors (name, model, unidad_medida, estado, tipo_sensor, latitud, longitud, parcela_id, codigo)
+VALUES ('RaizGuard', 'HS-100', '%', 'ACTIVO', 'HUMEDAD', 37.35, -1.92, 1, 'HS-01');
+
+INSERT INTO sensors (name, model, unidad_medida, estado, tipo_sensor, latitud, longitud, parcela_id, codigo)
+VALUES ('Sensor1', 'TA-100', '°C', 'ACTIVO', 'TEMPERATURA', 37.35, -1.92, 1, 'TA-01');
+
+INSERT INTO sensors (name, model, unidad_medida, estado, tipo_sensor, latitud, longitud, parcela_id, codigo)
+VALUES ('Pulsador', 'HS-100', '%', 'ACTIVO', 'HUMEDAD', 37.30, -1.95, 2, 'HS-02');
+
+INSERT INTO sensors (name, model, unidad_medida, estado, tipo_sensor, latitud, longitud, parcela_id, codigo)
+VALUES ('Mi sensor nuevo', 'TA-100', '°C', 'ACTIVO', 'TEMPERATURA', 37.40, -1.88, 3, 'TA-02');
+
+INSERT INTO sensors (name, model, unidad_medida, estado, tipo_sensor, latitud, longitud, parcela_id, codigo)
+VALUES ('Sensor magnético', 'HS-100', '%', 'ACTIVO', 'HUMEDAD', 37.25, -1.90, 4, 'HS-03');
 
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('ACEITUNA', 18500.0, '2025-11-18', 'EXTRA');
+-- Producciones
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('ACEITUNA', 18500.0, '2025-11-18', 'EXTRA', 1);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('ACEITUNA', 9200.0, '2025-12-05', 'PRIMERA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('ACEITUNA', 9200.0, '2025-12-05', 'PRIMERA', 1);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('NARANJA', 12400.0, '2026-01-22', 'PRIMERA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('NARANJA', 12400.0, '2026-01-22', 'PRIMERA', 4);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('LIMON', 6300.0, '2026-02-10', 'SEGUNDA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('LIMON', 6300.0, '2026-02-10', 'SEGUNDA', 4);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('TOMATE', 4100.0, '2026-04-03', 'EXTRA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('TOMATE', 4100.0, '2026-04-03', 'EXTRA', 3);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('PIMIENTO', 3650.0, '2026-05-14', 'PRIMERA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('PIMIENTO', 3650.0, '2026-05-14', 'PRIMERA', 3);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('ALMENDRA', 2850.0, '2026-08-27', 'EXTRA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('ALMENDRA', 2850.0, '2026-08-27', 'EXTRA', 2);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('UVA', 7800.0, '2026-09-08', 'PRIMERA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('UVA', 7800.0, '2026-09-08', 'PRIMERA', 6);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('PISTACHO', 1950.0, '2026-09-21', 'EXTRA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('PISTACHO', 1950.0, '2026-09-21', 'EXTRA', 5);
 
-INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad) VALUES
-    ('ALMENDRA', 1400.0, '2026-09-30', 'SEGUNDA');
+INSERT INTO produccion (producto, cantidad_kg, fecha_recoleccion, calidad, parcela_id)
+VALUES ('ALMENDRA', 1400.0, '2026-09-30', 'SEGUNDA', 2);
