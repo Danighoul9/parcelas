@@ -63,7 +63,7 @@ public class ParcelaServiceImpl implements ParcelaService {
     public List<Parcela> filtrarParcelasPorNombreYTipo(String nombre, String tipo) {
         // Si el tipo es "TODOS", devolvemos todas las parcelas que contengan el nombre, ignorando mayúsculas y minúsculas
         if ("TODOS".equals(tipo)) {
-            return ParcelaRepository.findAllByTipoCultivoEquals(TipoCultivo.valueOf(tipo));
+            return ParcelaRepository.findAllByNombreContainingIgnoreCase(nombre);
             // Si el tipo no es "TODOS", devolvemos las parcelas que contengan el nombre y coincidan con el tipo de cultivo
         }else {
             return ParcelaRepository.findAllByNombreContainingIgnoreCaseAndTipoCultivoEquals(nombre, TipoCultivo.valueOf(tipo));
