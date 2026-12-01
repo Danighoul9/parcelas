@@ -5,6 +5,9 @@ import jakarta.persistence.*;
 import lombok.*;
 import jakarta.validation.constraints.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 
 @Entity(name = "parcela")
 @Getter
@@ -22,10 +25,12 @@ public class Parcela {
     //Atributos de la clase Parcela, con sus validaciones y restricciones
     @NotBlank(message = "{parcela.nombre.obligatorio}")
     @Size(max = 60, message = "{parcela.nombre.longitud}")
+    @Column(nullable = false, length = 60)
     private String nombre;
 
     @NotBlank(message = "{parcela.ubicacion.obligatoria}")
     @Size(max = 80, message = "{parcela.ubicacion.longitud}")
+    @Column(nullable = false, length = 80)
     private String ubicacion;
 
     @NotNull(message = "{parcela.superficie.obligatoria}")
@@ -37,6 +42,14 @@ public class Parcela {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, name = "tipo_cultivo")
     private TipoCultivo tipoCultivo;
+
+    // Relacion OneToMany con la clase Produccion
+    @OneToMany(mappedBy = "parcela", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Produccion> producciones = new ArrayList<>();
+
+    // Relacion OneToMany con la clase Sensor
+    @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Lectura> lecturas = new ArrayList<>();
 
 
 
