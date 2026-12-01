@@ -30,9 +30,74 @@
                         <strong>Ubicación:</strong>
                         <span th:text="${parcela.ubicacion}"></span>
                     </p>
-                    <a th:href="@{/parcelas}" class="btn btn-primary">Volver atrás</a>
+                    <!--Botones para añadir sensor y registrar producción, pasando el ID de la parcela como parámetro-->
+                    <a th:href="@{/sensors/new(parcela=${parcela.id})}" class="btn btn-success">Añadir sensor</a>
+                    <a th:href="@{/producciones/nueva(parcela=${parcela.id})}" class="btn btn-info">Registrar producción</a>
+                    <a th:href="@{/parcelas}" class="btn btn-primary mt-2">Volver atrás</a>
                 </div>
             </div>
+
+            <!-- Sensores instalados en la parcela -->
+            <section class="mt-4">
+                <h2>Sensores instalados</h2>
+                <p th:if="${#lists.isEmpty(sensores)}" class="alert alert-info">
+                    Esta parcela no tiene sensores instalados.
+                </p>
+                <table th:unless="${#lists.isEmpty(sensores)}"
+                       class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Tipo</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="sensor : ${sensores}">
+                        <td>
+                            <a th:href="@{/sensors/{id}(id=${sensor.id})}"
+                               th:text="${sensor.codigo}"></a>
+                        </td>
+                        <td th:text="${sensor.tipo}"></td>
+                        <td>
+                            <a class="btn btn-primary btn-sm"
+                               th:href="@{/lecturas/sensor/{id}(id=${sensor.id})}">
+                                Ver lecturas
+                            </a>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Producciones registradas en la parcela -->
+            <section class="mt-4">
+                <h2>Producciones</h2>
+                <p th:if="${#lists.isEmpty(producciones)}" class="alert alert-info">
+                    Esta parcela todavía no tiene producciones.
+                </p>
+                <table th:unless="${#lists.isEmpty(producciones)}"
+                       class="table table-hover align-middle">
+                    <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Calidad</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="produccion : ${producciones}">
+                        <td th:text="${produccion.fechaRecoleccion}"></td>
+                        <td th:text="${produccion.producto.etiqueta}"></td>
+                        <td>
+                            <span th:text="${produccion.cantidadKg}"></span> kg
+                        </td>
+                        <td th:text="${produccion.calidad.etiqueta}"></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </section>
 
             <footer th:replace="~{fragments/layout :: footer}"></footer>
         </div>
