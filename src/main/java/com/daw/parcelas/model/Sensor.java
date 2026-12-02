@@ -49,7 +49,8 @@ public class Sensor {
 
 
     // Relacion ManyToOne con la clase Parcela
-    @NotNull(message = "{sensor.parcela.obligatoria}")
+    // NO ponemos el notNull porque al crear un sensor no se le asigna parcela
+    //@NotNull(message = "{sensor.parcela.obligatoria}")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parcela_id", nullable = false)
     private Parcela parcela;

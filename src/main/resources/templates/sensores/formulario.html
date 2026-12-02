@@ -62,6 +62,31 @@
                         </select>
                     </div>
 
+
+                    <!-- Código del sensor -->
+                    <div class="mb-3">
+                        <label for="codigo" class="form-label">Código</label>
+                        <input type="text" class="form-control form-control-lg" id="codigo" th:field="*{codigo}" required>
+                    </div>
+
+                    <!-- Desplegable de parcelas para asignar al sensor -->
+                    <div class="mb-3">
+                        <label for="parcelaId" class="form-label">Parcela</label>
+                        <!-- Bloquea el cambio cuando la parcela viene fijada desde su ficha -->
+                        <select id="parcelaId" name="parcelaId" class="form-control form-control-lg"
+                                th:disabled="${parcelaFijada != null}" required>
+                            <option value="">Seleccione una parcela</option>
+                            <option th:each="p : ${parcelas}"
+                                    th:value="${p.id}"
+                                    th:text="${p.nombre}"
+                                    th:selected="${p.id == parcelaFijada}">
+                            </option>
+                        </select>
+                        <!-- El navegador no envía campos deshabilitados; este hidden envía el ID al guardar -->
+                        <input th:if="${parcelaFijada != null}"
+                               type="hidden" name="parcelaId" th:value="${parcelaFijada}">
+                    </div>
+
                     <div class="row g-2">
                         <div class="col-md-6">
                             <div class="mb-3">

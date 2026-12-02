@@ -40,7 +40,8 @@ public class Produccion {
 
 
     // Relacion ManyToOne con la clase Parcela
-    @NotNull(message = "{produccion.parcela.obligatoria}")
+    // NO ponemos el notNull porque al crear una produccion no se le asigna parcela
+    //@NotNull(message = "{produccion.parcela.obligatoria}")
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "parcela_id", nullable = false)
     private Parcela parcela;

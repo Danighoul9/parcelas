@@ -51,6 +51,24 @@
                             </div>
                         </div>
 
+                        <!-- Desplegable de parcelas para asignar al sensor -->
+                        <div class="mb-3">
+                            <label for="parcelaId" class="form-label">Parcela</label>
+                            <!-- Bloquea el cambio cuando la parcela viene fijada desde su ficha -->
+                            <select id="parcelaId" name="parcelaId" class="form-control form-control-lg"
+                                    th:disabled="${parcelaFijada != null}" required>
+                                <option value="">Seleccione una parcela</option>
+                                <option th:each="p : ${parcelas}"
+                                        th:value="${p.id}"
+                                        th:text="${p.nombre}"
+                                        th:selected="${p.id == parcelaFijada}">
+                                </option>
+                            </select>
+                            <!-- El navegador no envía campos deshabilitados; este hidden envía el ID al guardar -->
+                            <input th:if="${parcelaFijada != null}"
+                                   type="hidden" name="parcelaId" th:value="${parcelaFijada}">
+                        </div>
+
                         <div class="mb-3">
                             <label for="fechaRecoleccion" class="form-label">Fecha de recolección</label>
                             <input type="date" id="fechaRecoleccion" class="form-control form-control-lg" th:field="*{fechaRecoleccion}" th:max="${hoy}" required>
