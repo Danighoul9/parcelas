@@ -1,8 +1,7 @@
 package com.daw.parcelas.controller;
 
-import com.daw.parcelas.model.Calidad;
-import com.daw.parcelas.model.Produccion;
-import com.daw.parcelas.model.Producto;
+import com.daw.parcelas.model.*;
+import com.daw.parcelas.services.ParcelaServiceImpl;
 import com.daw.parcelas.services.ProduccionServiceImpl;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -18,9 +17,11 @@ import java.util.List;
 public class ProduccionController {
 
     private final ProduccionServiceImpl produccionService;
+    private final ParcelaServiceImpl parcelaService;
 
-    public ProduccionController(ProduccionServiceImpl produccionService) {
+    public ProduccionController(ProduccionServiceImpl produccionService, ParcelaServiceImpl parcelaService) {
         this.produccionService = produccionService;
+        this.parcelaService = parcelaService;
     }
 
     @GetMapping
@@ -45,25 +46,36 @@ public class ProduccionController {
     }
 
     @GetMapping("/nueva")
-    public String nueva(Model model) {
+    public String nueva(@RequestParam(required = false) Long parcela, Model model) {
         Produccion produccion = new Produccion();
         produccion.setFechaRecoleccion(LocalDate.now());
+
+        if (parcela != null) {
+            produccion.setParcela(parcelaService.buscarPorId(parcela));
+        }
 
         model.addAttribute("produccion", produccion);
         model.addAttribute("productos", Producto.values());
         model.addAttribute("calidades", Calidad.values());
+        // Cargar las parcelas para el formulario
+        model.addAttribute("parcelas", parcelaService.listarTodas());
+        model.addAttribute("parcelaFijada", parcela);
 
         return "producciones/formulario";
     }
+
     @PostMapping
     public String guardar(@Valid @ModelAttribute("produccion") Produccion produccion, BindingResult errores,
+                          @RequestParam("parcelaId") Long parcelaId,
                           Model model) {
         if (errores.hasErrors()) {
             model.addAttribute("productos", Producto.values());
             model.addAttribute("calidades", Calidad.values());
+            model.addAttribute("parcelas", parcelaService.listarTodas());
             return "producciones/formulario";
         }
 
+        produccion.setParcela(parcelaService.buscarPorId(parcelaId));
         produccionService.guardar(produccion);
         return "redirect:/producciones";
     }
@@ -85,6 +97,7 @@ public class ProduccionController {
         model.addAttribute("produccion",produccionService.buscarPorId(id));
         model.addAttribute("productos", Producto.values());
         model.addAttribute("calidades", Calidad.values());
+        model.addAttribute("parcelas", parcelaService.listarTodas());
         return "producciones/formulario";
     }
 }

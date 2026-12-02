@@ -40,7 +40,7 @@
             <!-- Sensores instalados en la parcela -->
             <section class="mt-4">
                 <h2>Sensores instalados</h2>
-                <p th:if="${#lists.isEmpty(sensores)}" class="alert alert-info">
+                <p th:if="${#lists.isEmpty(sensores)}" class="alert alert-danger">
                     Esta parcela no tiene sensores instalados.
                 </p>
                 <table th:unless="${#lists.isEmpty(sensores)}"
@@ -73,7 +73,7 @@
             <!-- Producciones registradas en la parcela -->
             <section class="mt-4">
                 <h2>Producciones</h2>
-                <p th:if="${#lists.isEmpty(producciones)}" class="alert alert-info">
+                <p th:if="${#lists.isEmpty(producciones)}" class="alert alert-dange">
                     Esta parcela todavía no tiene producciones.
                 </p>
                 <table th:unless="${#lists.isEmpty(producciones)}"

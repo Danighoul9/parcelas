@@ -1,8 +1,10 @@
 package com.daw.parcelas.controller;
 
 
+import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
+import com.daw.parcelas.services.ParcelaService;
 import com.daw.parcelas.services.SensorService;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
@@ -15,9 +17,11 @@ import org.springframework.web.bind.annotation.*;
 public class SensorController {
 
     private final SensorService sensorService;
+    private final ParcelaService parcelaService;
 
-    public SensorController(SensorService sensorService) {
+    public SensorController(SensorService sensorService, ParcelaService parcelaService) {
         this.sensorService = sensorService;
+        this.parcelaService = parcelaService;
     }
 
     @GetMapping
@@ -45,10 +49,18 @@ public class SensorController {
     }
 
     @GetMapping("/new")
-    public String newSensor(Model model) {
-        var tipos = TipoSensor.values();
-        model.addAttribute("tipos", tipos);
-        model.addAttribute("sensor", new Sensor());
+    public String newSensor(@RequestParam(required = false) Long parcela, Model model) {
+        Sensor sensor = new Sensor();
+
+        if (parcela != null) {
+            sensor.setParcela(parcelaService.buscarPorId(parcela));
+        }
+
+        model.addAttribute("sensor", sensor);
+        model.addAttribute("tipos", TipoSensor.values());
+        // Cargar las parcelas para el formulario
+        model.addAttribute("parcelas", parcelaService.listarTodas());
+        model.addAttribute("parcelaFijada", parcela);
         return "sensores/formulario";
     }
 
@@ -58,16 +70,21 @@ public class SensorController {
         var tipos = TipoSensor.values();
         model.addAttribute("tipos", tipos);
         model.addAttribute("sensor", sensor);
+        model.addAttribute("parcelas", parcelaService.listarTodas());
         return "sensores/formulario";
     }
 
-    @PostMapping()
-    public String saveSensor(@Valid @ModelAttribute("sensor") Sensor sensor, BindingResult errors, Model model) {
-        if (errors.hasErrors()) {
+    @PostMapping
+    public String saveSensor(@Valid Sensor sensor, BindingResult errors,
+                             @RequestParam("parcelaId") Long parcelaId,
+                             Model model) {
+        if (errors.hasErrors() || parcelaId == null) {
             model.addAttribute("tipos", TipoSensor.values());
+            model.addAttribute("parcelas", parcelaService.listarTodas());
             return "sensores/formulario";
         }
 
+        sensor.setParcela(parcelaService.buscarPorId(parcelaId));
         sensorService.saveSensor(sensor);
         return "redirect:/sensors";
     }
@@ -77,5 +94,6 @@ public class SensorController {
         sensorService.deleteSensorById(id);
         return "redirect:/sensors";
     }
+
 
 }
