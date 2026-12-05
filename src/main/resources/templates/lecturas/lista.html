@@ -30,26 +30,20 @@
                                     <label for="id" class="form-label">Sensor</label>
                                     <select class="form-control" id="id" name="id">
                                         <option value="">Todos</option>
-                                        <option th:each="sensor : ${sensors}"
-                                                th:value="${sensor.id}"
-                                                th:text="${sensor.name}"
-                                                th:selected="${id != null and sensor.id == id}">
+                                        <option th:each="sensor : ${sensors}" th:value="${sensor.getId()}" th:text="${sensor.getName()}"
+                                                th:selected="${sensor.getId() == id}">
                                         </option>
                                     </select>
                                 </div>
 
                                 <div class="col-sm-6 col-lg-4">
                                     <label for="start" class="form-label">Fecha inicio</label>
-                                    <input type="datetime-local" class="form-control"
-                                           id="start" name="start" step="1"
-                                           th:value="${#temporals.format(start, 'yyyy-MM-dd''T''HH:mm')}">
+                                    <input type="datetime-local" class="form-control" id="start" name="start" th:value="${#temporals.format(start, 'yyyy-MM-dd''T''HH:mm')}">
                                 </div>
 
                                 <div class="col-sm-6 col-lg-4">
                                     <label for="end" class="form-label">Fecha fin</label>
-                                    <input type="datetime-local" class="form-control"
-                                           id="end" name="end" step="1"
-                                           th:value="${#temporals.format(end, 'yyyy-MM-dd''T''HH:mm')}">
+                                    <input type="datetime-local" class="form-control" id="end" name="end" th:value="${#temporals.format(end, 'yyyy-MM-dd''T''HH:mm')}">
                                 </div>
 
                                 <div class="col-auto">
@@ -63,73 +57,50 @@
 
                     <!-- Resultados -->
                     <div id="resultados-container">
-                        <p th:if="${lecturas == null or lecturas.empty}"
-                           class="alert alert-info">
-                            No hay lecturas para los filtros seleccionados.
-                        </p>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle mb-3 table-agro">
+                                <thead class="table-success">
+                                <tr>
+                                    <th>FECHA Y HORA</th>
+                                    <th>SENSOR</th>
+                                    <th>TIPO</th>
+                                    <th>VALOR</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:if="${lecturas != null}"
+                                    th:each="lectura : ${lecturas.content}">
+                                    <td th:text="${#temporals.format(lectura.getFechaHora(), 'dd/MM/yyyy HH:mm')}"></td>
+                                    <td>
+                                        <a th:href="@{/sensors/{id}(id=${lectura.getSensor().getId()})}"
+                                           th:text="${lectura.getSensor().getCodigo()}"
+                                           class="enlace-cultivo fw-semibold text-decoration-none"></a>
+                                    </td>
+                                    <td th:text="${lectura.getSensor().getTipo()}"></td>
+                                    <td>
+                                        <span th:text="${lectura.getValor()}"></span>
+                                        <span th:text="${lectura.getSensor().getUnidadMedida()}"></span>
+                                    </td>
+                                </tr>
 
-                        <div th:if="${lecturas != null and !lecturas.empty}">
-                            <div class="table-responsive">
-                                <table class="table table-hover align-middle mb-3 table-agro">
-                                    <thead class="table-success">
-                                    <tr>
-                                        <th>FECHA Y HORA</th>
-                                        <th>SENSOR</th>
-                                        <th>TIPO</th>
-                                        <th>VALOR</th>
-                                    </tr>
-                                    </thead>
-                                    <tbody>
-                                    <tr th:each="lectura : ${lecturas.content}">
-                                        <td th:text="${#temporals.format(lectura.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
-                                        <td>
-                                            <a th:href="@{/sensors/{id}(id=${lectura.sensor.id})}"
-                                               th:text="${lectura.sensor.codigo}"
-                                               class="enlace-cultivo fw-semibold text-decoration-none">
-                                            </a>
-                                        </td>
-                                        <td th:text="${lectura.sensor.tipo}"></td>
-                                        <td>
-                                            <span th:text="${lectura.valor}"></span>
-                                            <span th:text="${lectura.sensor.unidadMedida}"></span>
-                                        </td>
-                                    </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <!-- Paginación -->
-                            <nav th:if="${lecturas != null and lecturas.totalPages > 1}"
-                                 class="mt-2" aria-label="Paginación de lecturas">
-                                <ul class="pagination justify-content-center">
-
-                                    <li class="page-item" th:classappend="${lecturas.first} ? 'disabled'">
-                                        <a class="page-link"
-                                           th:href="@{/sensors/lecturas(id=${id}, page=${lecturas.number - 1}, size=${lecturas.size}, start=${start}, end=${end})}">
-                                            Anterior
-                                        </a>
-                                    </li>
-
-                                    <li class="page-item disabled">
-                                    <span class="page-link"
-                                          th:text="|${lecturas.number + 1} / ${lecturas.totalPages}|">
-                                        1 / 50
-                                    </span>
-                                    </li>
-
-                                    <li class="page-item" th:classappend="${lecturas.last} ? 'disabled'">
-                                        <a class="page-link"
-                                           th:href="@{/sensors/lecturas(id=${id}, page=${lecturas.number + 1}, size=${lecturas.size}, start=${start}, end=${end})}">
-                                            Siguiente
-                                        </a>
-                                    </li>
-                                </ul>
-                            </nav>
+                                <tr th:unless="${lecturas != null}">
+                                    <td colspan="4">No hay lecturas.</td>
+                                </tr>
+                                </tbody>
+                            </table>
                         </div>
+
+                        <!-- Paginación -->
+                        <section th:if="${lecturas != null}"
+                                 th:with="urlBase=@{/sensors/lecturas(id=${id}, start=${start}, end=${end})}">
+                            <nav th:replace="~{fragments/comunes :: paginacion(${lecturas}, ${urlBase})}">
+                            </nav>
+                        </section>
+
+
                     </div>
                 </div>
             </div>
-
             <footer th:replace="~{fragments/layout :: footer}"></footer>
         </div>
     </main>
