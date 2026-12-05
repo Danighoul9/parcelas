@@ -1,7 +1,7 @@
 package com.daw.parcelas.controller;
 
 
-import com.daw.parcelas.model.Parcela;
+
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
 import com.daw.parcelas.services.ParcelaService;
@@ -50,6 +50,9 @@ public class SensorController {
     public String getSensorById(@PathVariable Long id, Model model) {
         var sensor = sensorService.getSensorById(id);
         model.addAttribute("sensor", sensor);
+            model.addAttribute("numeroLecturas", sensorService.contarLecturas(id));//Añadimos el numero de lecturas a la vista
+            model.addAttribute("ultimaLectura",
+                sensorService.obtenerUltimaLectura(id).orElse(null));//Añadimos la ultima lectura a la vista, si no hay ninguna se pasa null
         return "sensores/detalle";
     }
 

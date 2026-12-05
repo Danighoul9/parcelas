@@ -11,13 +11,12 @@ import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 @Service
-@Transactional(readOnly = true)
 public class SensorServiceImpl implements SensorService {
 
     private static final Logger logger = LoggerFactory.getLogger(SensorServiceImpl.class);
@@ -25,9 +24,9 @@ public class SensorServiceImpl implements SensorService {
     private final SensorRepository sensorRepository;
     private final LecturaRepository lecturaRepository;
 
-    public SensorServiceImpl(SensorRepository sensorRepository, LecturaRepository lecturaRepository) {
+    public SensorServiceImpl(SensorRepository sensorRepository,LecturaRepository lecturaRepository1) {
         this.sensorRepository = sensorRepository;
-        this.lecturaRepository = lecturaRepository;
+        this.lecturaRepository = lecturaRepository1;
     }
 
 
@@ -54,22 +53,20 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
-    @Transactional
     public void saveSensor(Sensor sensor) {
         sensorRepository.save(sensor);
     }
 
     @Override
-    @Transactional
     public void deleteSensorById(Long id) {
         sensorRepository.deleteById(id);
     }
+
 
     @Override
     public List<Sensor> getSensorsByParcelaId(Long parcelaId) {
         return sensorRepository.findByParcelaIdOrderByCodigoAsc(parcelaId);
     }
-
     // Implementación del método para obtener todas las lecturas independientemente del sensor
     @Override
     public Page<Lectura> getAllLecturas(Pageable pageable) {
@@ -86,4 +83,13 @@ public class SensorServiceImpl implements SensorService {
         return lecturaRepository.findAllBySensorId(sensorId, pageable);
     }
 
+    @Override
+    public long contarLecturas(Long sensorId) {
+        return lecturaRepository.countBySensorId(sensorId);
+    }
+
+    @Override
+    public Optional<Lectura> obtenerUltimaLectura(Long sensorId) {
+        return lecturaRepository.findFirstBySensorIdOrderByFechaHoraDesc(sensorId);
+    }
 }

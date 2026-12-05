@@ -39,7 +39,37 @@
                         (<span th:text="${sensor.latitud}"></span>,
                         <span th:text="${sensor.longitud}"></span>)
                     </p>
+                    <p class="card-text mb-2">
+                        <strong>Parcela:</strong>
+                        <a th:href="@{/parcelas/{id}(id=${sensor.parcela.id})}"
+                           th:text="${sensor.parcela.nombre}"></a>
+                    </p>
+
+                    <p class="card-text mb-2">
+                        <strong>Número de lecturas:</strong>
+                        <span th:text="${numeroLecturas}"></span>
+                    </p>
+
+                    <div th:if="${ultimaLectura != null}">
+                        <p class="card-text mb-2">
+                            <strong>Última lectura:</strong>
+                            <span th:text="${ultimaLectura.valor}"></span>
+                            <span th:text="${sensor.unidadMedida}"></span>
+                        </p>
+                        <p class="card-text mb-2">
+                            <strong>Fecha:</strong>
+                            <span th:text="${#temporals.format(ultimaLectura.fechaHora, 'dd/MM/yyyy HH:mm')}"></span>
+                        </p>
+                    </div>
+
+                    <p th:if="${ultimaLectura == null}">
+                        El sensor todavía no tiene lecturas.
+                    </p>
                     <a th:href="@{/sensors}" class="btn btn-primary">Volver atrás</a>
+
+                    <a th:href="@{/sensors/lecturas(id=${sensor.id})}" class="btn btn-info">
+                        Ver lecturas
+                    </a>
                 </div>
             </div>
 
