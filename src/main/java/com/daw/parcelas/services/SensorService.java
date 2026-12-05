@@ -1,8 +1,12 @@
 package com.daw.parcelas.services;
 
 
+import com.daw.parcelas.model.Lectura;
 import com.daw.parcelas.model.Sensor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 public interface SensorService {
@@ -13,5 +17,12 @@ public interface SensorService {
     void saveSensor(Sensor sensor);
     void deleteSensorById(Long id);
     List<Sensor> getSensorsByParcelaId(Long parcelaId);
+
+    //Metodo para obtener todas las lecturas independientemente del sensor
+    Page<Lectura> getAllLecturas(Pageable pageable);
+
+    //Metodo para obtener las lecturas de un sensor entre dos fechas
+    Page<Lectura> findAllLecturasBySensorIdBetweenFechaHora(
+            Long sensorId, LocalDateTime start, LocalDateTime end, Pageable pageable);
 
 }

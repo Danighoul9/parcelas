@@ -1,14 +1,19 @@
 package com.daw.parcelas.services;
 
 import com.daw.parcelas.exceptions.RecursoNoEncontradoException;
+import com.daw.parcelas.model.Lectura;
 import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
+import com.daw.parcelas.repository.LecturaRepository;
 import com.daw.parcelas.repository.SensorRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
@@ -18,9 +23,11 @@ public class SensorServiceImpl implements SensorService {
     private static final Logger logger = LoggerFactory.getLogger(SensorServiceImpl.class);
 
     private final SensorRepository sensorRepository;
+    private final LecturaRepository lecturaRepository;
 
-    public SensorServiceImpl(SensorRepository sensorRepository) {
+    public SensorServiceImpl(SensorRepository sensorRepository, LecturaRepository lecturaRepository) {
         this.sensorRepository = sensorRepository;
+        this.lecturaRepository = lecturaRepository;
     }
 
 
@@ -62,4 +69,21 @@ public class SensorServiceImpl implements SensorService {
     public List<Sensor> getSensorsByParcelaId(Long parcelaId) {
         return sensorRepository.findByParcelaIdOrderByCodigoAsc(parcelaId);
     }
+
+    // Implementación del método para obtener todas las lecturas independientemente del sensor
+    @Override
+    public Page<Lectura> getAllLecturas(Pageable pageable) {
+        return lecturaRepository.findAllByOrderByFechaHoraDesc(pageable);
+    }
+
+    // Implementación del método para obtener las lecturas de un sensor entre dos fechas
+    @Override
+    public Page<Lectura> findAllLecturasBySensorIdBetweenFechaHora(Long sensorId, LocalDateTime start,
+                                                                   LocalDateTime end, Pageable pageable) {
+        if (start != null && end != null) {
+            return lecturaRepository.findAllBySensorIdAndFechaHoraBetween(sensorId, start, end, pageable);
+        }
+        return lecturaRepository.findAllBySensorId(sensorId, pageable);
+    }
+
 }
