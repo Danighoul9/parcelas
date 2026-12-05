@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Lecturas')}">
+    <title>Lecturas | AgroMonitor</title>
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<div class="agro-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('lecturas')}"></aside>
+
+    <main class="agro-main" id="contenido">
+        <div class="agro-contenido">
+            <div th:replace="~{fragments/layout :: header-main('Lecturas')}"></div>
+
+            <div class="row g-4">
+                <div class="col-12">
+                    <div class="py-4">
+                        <h1 class="mb-4">Lecturas de sensores</h1>
+                    </div>
+
+                    <!-- Filtros -->
+                    <div class="card mb-3">
+                        <div class="card-body">
+                            <form th:action="@{/sensors/lecturas}" method="get"
+                                  class="row g-3 align-items-end">
+
+                                <div class="col-sm-4 col-lg-3">
+                                    <label for="id" class="form-label">Sensor</label>
+                                    <select class="form-control" id="id" name="id">
+                                        <option value="">Todos</option>
+                                        <option th:each="sensor : ${sensors}"
+                                                th:value="${sensor.id}"
+                                                th:text="${sensor.name}"
+                                                th:selected="${id != null and sensor.id == id}">
+                                        </option>
+                                    </select>
+                                </div>
+
+                                <div class="col-sm-6 col-lg-4">
+                                    <label for="start" class="form-label">Fecha inicio</label>
+                                    <input type="datetime-local" class="form-control"
+                                           id="start" name="start" step="1"
+                                           th:value="${#temporals.format(start, 'yyyy-MM-dd''T''HH:mm')}">
+                                </div>
+
+                                <div class="col-sm-6 col-lg-4">
+                                    <label for="end" class="form-label">Fecha fin</label>
+                                    <input type="datetime-local" class="form-control"
+                                           id="end" name="end" step="1"
+                                           th:value="${#temporals.format(end, 'yyyy-MM-dd''T''HH:mm')}">
+                                </div>
+
+                                <div class="col-auto">
+                                    <button type="submit" class="btn btn-primary">
+                                        <i class="bi bi-search me-1"></i>Buscar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Resultados -->
+                    <div id="resultados-container">
+                        <p th:if="${lecturas == null or lecturas.empty}"
+                           class="alert alert-info">
+                            No hay lecturas para los filtros seleccionados.
+                        </p>
+
+                        <div th:if="${lecturas != null and !lecturas.empty}">
+                            <div class="table-responsive">
+                                <table class="table table-hover align-middle mb-3 table-agro">
+                                    <thead class="table-success">
+                                    <tr>
+                                        <th>FECHA Y HORA</th>
+                                        <th>SENSOR</th>
+                                        <th>TIPO</th>
+                                        <th>VALOR</th>
+                                    </tr>
+                                    </thead>
+                                    <tbody>
+                                    <tr th:each="lectura : ${lecturas.content}">
+                                        <td th:text="${#temporals.format(lectura.fechaHora, 'dd/MM/yyyy HH:mm')}"></td>
+                                        <td>
+                                            <a th:href="@{/sensors/{id}(id=${lectura.sensor.id})}"
+                                               th:text="${lectura.sensor.codigo}"
+                                               class="enlace-cultivo fw-semibold text-decoration-none">
+                                            </a>
+                                        </td>
+                                        <td th:text="${lectura.sensor.tipo}"></td>
+                                        <td>
+                                            <span th:text="${lectura.valor}"></span>
+                                            <span th:text="${lectura.sensor.unidadMedida}"></span>
+                                        </td>
+                                    </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <!-- Paginación -->
+                            <nav th:if="${lecturas != null and lecturas.totalPages > 1}"
+                                 class="mt-2" aria-label="Paginación de lecturas">
+                                <ul class="pagination justify-content-center">
+
+                                    <li class="page-item" th:classappend="${lecturas.first} ? 'disabled'">
+                                        <a class="page-link"
+                                           th:href="@{/sensors/lecturas(id=${id}, page=${lecturas.number - 1}, size=${lecturas.size}, start=${start}, end=${end})}">
+                                            Anterior
+                                        </a>
+                                    </li>
+
+                                    <li class="page-item disabled">
+                                    <span class="page-link"
+                                          th:text="|${lecturas.number + 1} / ${lecturas.totalPages}|">
+                                        1 / 50
+                                    </span>
+                                    </li>
+
+                                    <li class="page-item" th:classappend="${lecturas.last} ? 'disabled'">
+                                        <a class="page-link"
+                                           th:href="@{/sensors/lecturas(id=${id}, page=${lecturas.number + 1}, size=${lecturas.size}, start=${start}, end=${end})}">
+                                            Siguiente
+                                        </a>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </div>
+    </main>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
