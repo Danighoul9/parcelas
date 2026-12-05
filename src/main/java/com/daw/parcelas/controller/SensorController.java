@@ -7,10 +7,15 @@ import com.daw.parcelas.model.TipoSensor;
 import com.daw.parcelas.services.ParcelaService;
 import com.daw.parcelas.services.SensorService;
 import jakarta.validation.Valid;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
 
 @Controller
 @RequestMapping("/sensors")
@@ -95,5 +100,32 @@ public class SensorController {
         return "redirect:/sensors";
     }
 
+
+
+    // --- LECTURAS ---
+    @GetMapping("/lecturas")
+    public String getLecturas(
+            @RequestParam(required = false) Long id,
+            @RequestParam(required = false) LocalDateTime start,
+            @RequestParam(required = false) LocalDateTime end,
+            @PageableDefault(size = 20, sort = "fechaHora",
+                    direction = Sort.Direction.DESC) Pageable pageable,
+            Model model) {
+
+        model.addAttribute("sensors", sensorService.getAllSensors());
+        model.addAttribute("id", id);
+        model.addAttribute("start", start);
+        model.addAttribute("end", end);
+
+        if (id == null) {
+            model.addAttribute("lecturas", sensorService.getAllLecturas(pageable));
+        } else {
+            model.addAttribute("sensor", sensorService.getSensorById(id));
+            model.addAttribute("lecturas", sensorService.findAllLecturasBySensorIdBetweenFechaHora(
+                                                                     id, start, end, pageable));
+        }
+
+        return "lecturas/lista";
+    }
 
 }
