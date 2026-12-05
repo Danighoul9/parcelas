@@ -5,6 +5,7 @@ import com.daw.parcelas.model.Lectura;
 import com.daw.parcelas.model.Sensor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import java.util.Optional;
 
 import java.time.LocalDateTime;
 import java.util.List;
@@ -25,4 +26,7 @@ public interface SensorService {
     Page<Lectura> findAllLecturasBySensorIdBetweenFechaHora(
             Long sensorId, LocalDateTime start, LocalDateTime end, Pageable pageable);
 
+
+    long contarLecturas(Long sensorId);
+    Optional<Lectura> obtenerUltimaLectura(Long sensorId);
 }

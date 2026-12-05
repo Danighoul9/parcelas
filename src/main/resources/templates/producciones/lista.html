@@ -71,20 +71,23 @@
                 <table class="table table-hover align-middle mb-3 table-agro"
                        style="table-layout: fixed;">
                     <colgroup>
-                        <col style="width: 16%;">
-                        <col style="width: 20%;">
+                        <col style="width: 14%;">
                         <col style="width: 17%;">
-                        <col style="width: 16%;">
-                        <col style="width: 23%;">
+                        <col style="width: 17%;">
+                        <col style="width: 14%;">
+                        <col style="width: 14%;">
+                        <col style="width: 24%;">
                     </colgroup>
 
                     <thead class="table-success">
                     <tr>
                         <th>FECHA</th>
                         <th>PRODUCTO</th>
+                        <th>PARCELA</th>
                         <th>CANTIDAD</th>
                         <th>CALIDAD</th>
                         <th>ACCIONES</th>
+
                     </tr>
                     </thead>
                     <tbody>
@@ -96,6 +99,12 @@
                             <a th:href="@{/producciones/{id}(id=${produccion.id})}"
                                th:text="${produccion.getProducto().getEtiqueta()}"
                                class="enlace-cultivo fw-semibold text-decoration-none"></a>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/parcelas/{id}(id=${produccion.parcela.id})}"
+                               th:text="${produccion.parcela.nombre}"
+                               class="fw-semibold text-decoration-none"></a>
                         </td>
                         <td>
                             <span th:text="${produccion.getCantidadKg()}"></span> kg
@@ -137,6 +146,7 @@
                             Total:
                             <span th:text="${totalKilos}"></span> kg
                         </td>
+                        <td></td>
                         <td></td>
                     </tr>
                     </tfoot>
