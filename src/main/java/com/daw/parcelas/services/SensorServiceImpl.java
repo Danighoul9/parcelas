@@ -6,6 +6,7 @@ import com.daw.parcelas.model.Sensor;
 import com.daw.parcelas.model.TipoSensor;
 import com.daw.parcelas.repository.LecturaRepository;
 import com.daw.parcelas.repository.SensorRepository;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.data.domain.Page;
@@ -53,13 +54,18 @@ public class SensorServiceImpl implements SensorService {
     }
 
     @Override
+    @Transactional
     public void saveSensor(Sensor sensor) {
         sensorRepository.save(sensor);
     }
 
     @Override
-    public void deleteSensorById(Long id) {
-        sensorRepository.deleteById(id);
+    @Transactional
+    public int deleteSensorById(Long id) {
+        Sensor sensor = getSensorById(id);
+        int borradas = lecturaRepository.borrarPorSensor(id);
+        sensorRepository.delete(sensor);
+        return borradas;
     }
 
 
@@ -92,4 +98,14 @@ public class SensorServiceImpl implements SensorService {
     public Optional<Lectura> obtenerUltimaLectura(Long sensorId) {
         return lecturaRepository.findFirstBySensorIdOrderByFechaHoraDesc(sensorId);
     }
+
+    // Implementación del método para comprobar si un código de sensor ya está en uso
+    @Override
+    public boolean codigoEnUso(String codigo, Long id) {
+        return sensorRepository.findByCodigoIgnoreCase(codigo)
+                .map(sensorExistente -> !sensorExistente.getId().equals(id))
+                .orElse(false);
+    }
+
+
 }

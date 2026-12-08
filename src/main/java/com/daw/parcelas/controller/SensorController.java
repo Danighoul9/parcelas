@@ -86,6 +86,12 @@ public class SensorController {
     public String saveSensor(@Valid Sensor sensor, BindingResult errors,
                              @RequestParam("parcelaId") Long parcelaId,
                              Model model) {
+        // Validar si el código del sensor ya está en uso, excluyendo el sensor actual si se está editando
+        if (sensorService.codigoEnUso(sensor.getCodigo(), sensor.getId())) {
+            errors.rejectValue("codigo", "sensor.codigo.duplicado",
+                    "Ya existe un sensor con ese código");
+        }
+
         if (errors.hasErrors() || parcelaId == null) {
             model.addAttribute("tipos", TipoSensor.values());
             model.addAttribute("parcelas", parcelaService.listarTodas());

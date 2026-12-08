@@ -16,7 +16,7 @@ public interface SensorService {
     List<Sensor> getAllSensorsByNameAndTipo(String name, String tipo);
     Sensor getSensorById(Long id);
     void saveSensor(Sensor sensor);
-    void deleteSensorById(Long id);
+    int deleteSensorById(Long id);
     List<Sensor> getSensorsByParcelaId(Long parcelaId);
 
     //Metodo para obtener todas las lecturas independientemente del sensor
@@ -29,4 +29,7 @@ public interface SensorService {
 
     long contarLecturas(Long sensorId);
     Optional<Lectura> obtenerUltimaLectura(Long sensorId);
+
+    // Método para comprobar si un código de sensor ya está en uso, excluyendo un sensor específico por su ID
+    boolean codigoEnUso(String codigo, Long id);
 }

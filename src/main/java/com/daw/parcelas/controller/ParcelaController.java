@@ -11,6 +11,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 @RequestMapping("/parcelas")
@@ -86,15 +87,16 @@ public class ParcelaController {
     }
 
     @PostMapping("/eliminar/{id}")
-    public String eliminar(@PathVariable Long id) {
-        //Eliminamos la parcela con ayuda del metodo .eliminar() del servicio
-        parcelaService.eliminar(id);
-        return "redirect:/parcelas"; // Redirigimos a la lista de parcelas después de eliminar
-
-
+    public String eliminar(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        try {
+            parcelaService.eliminar(id);
+        } catch (IllegalStateException ex) {
+            redirectAttributes.addFlashAttribute("mensajeError", ex.getMessage());
+        }
+        return "redirect:/parcelas";
     }
-    //Nuevo método para mostrar el detalle de una parcela, incluyendo sus sensores y producciones asociadas
 
+    //Nuevo método para mostrar el detalle de una parcela, incluyendo sus sensores y producciones asociadas
     @GetMapping("/{id}")
     public String detalle(@PathVariable Long id, Model model) {
         Parcela parcela = parcelaService.buscarPorId(id);

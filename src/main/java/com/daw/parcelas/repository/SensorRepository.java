@@ -18,4 +18,6 @@ public interface SensorRepository extends JpaRepository<Sensor, Long> {
     long countByParcelaId(Long parcelaId);
     Optional<Sensor> findByCodigoIgnoreCase(String codigo);
 
+
+
 }
