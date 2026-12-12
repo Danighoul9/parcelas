@@ -58,21 +58,31 @@ public class ProduccionServiceImpl implements ProduccionService {
     }
 
     @Override
-    public List<Produccion> filtrarPorProductoYCalidad(String producto, String calidad) {
+    public List<Produccion> filtrarPorProductoCalidadYParcela(String producto, String calidad, Long parcelaId) {
 
-        if ("TODOS".equals(producto) && "TODOS".equals(calidad)) {
-            return produccionRepository.findAllByOrderByFechaRecoleccionDesc();
-        } else if ("TODOS".equals(producto)) {
-            return produccionRepository.findByCalidadOrderByFechaRecoleccionDesc(Calidad.valueOf(calidad));
-        } else if ("TODOS".equals(calidad)) {
-            return produccionRepository.findByProductoOrderByFechaRecoleccionDesc(Producto.valueOf(producto));
+        if (parcelaId == null) {
+            if ("TODOS".equals(producto) && "TODOS".equals(calidad)) {
+                return produccionRepository.findAllByOrderByFechaRecoleccionDesc();
+            } else if ("TODOS".equals(producto)) {
+                return produccionRepository.findByCalidadOrderByFechaRecoleccionDesc(Calidad.valueOf(calidad));
+            } else if ("TODOS".equals(calidad)) {
+                return produccionRepository.findByProductoOrderByFechaRecoleccionDesc(Producto.valueOf(producto));
+            } else {
+                return produccionRepository.findByProductoAndCalidadOrderByFechaRecoleccionDesc(Producto.valueOf(producto), Calidad.valueOf(calidad));
+            }
         } else {
-            return produccionRepository.findByProductoAndCalidadOrderByFechaRecoleccionDesc(
-                    Producto.valueOf(producto),
-                    Calidad.valueOf(calidad));
+            if ("TODOS".equals(producto) && "TODOS".equals(calidad)) {
+                return produccionRepository.findByParcelaIdOrderByFechaRecoleccionDesc(parcelaId);
+            } else if ("TODOS".equals(producto)) {
+                return produccionRepository.findByCalidadAndParcelaIdOrderByFechaRecoleccionDesc(Calidad.valueOf(calidad), parcelaId);
+            } else if ("TODOS".equals(calidad)) {
+                return produccionRepository.findByProductoAndParcelaIdOrderByFechaRecoleccionDesc(Producto.valueOf(producto), parcelaId);
+            } else {
+                return produccionRepository.findByProductoAndCalidadAndParcelaIdOrderByFechaRecoleccionDesc(Producto.valueOf(producto), Calidad.valueOf(calidad), parcelaId);
+            }
         }
-
     }
+
     @Override
     public List<Produccion> ultimas() {
         return produccionRepository.findTop5ByOrderByFechaRecoleccionDesc();
