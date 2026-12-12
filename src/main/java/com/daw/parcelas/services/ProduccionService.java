@@ -19,5 +19,5 @@ public interface ProduccionService {
     //Metodo para calcular el total de kilos de una lista de producciones
     double calcularTotalKilos(List<Produccion> producciones);
     // Filtrar producciones por producto y calidad
-    List<Produccion> filtrarPorProductoYCalidad(String producto, String calidad);
+    List<Produccion> filtrarPorProductoCalidadYParcela(String producto, String calidad, Long parcelaId);
 }

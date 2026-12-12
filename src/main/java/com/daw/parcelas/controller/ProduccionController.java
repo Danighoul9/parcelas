@@ -27,12 +27,13 @@ public class ProduccionController {
     @GetMapping
     public String listar(@RequestParam(required = false) String producto,
                          @RequestParam(required = false) String calidad,
+                         @RequestParam(required = false) Long parcelaId,
                          Model model) {
 
         if (producto == null) producto = "TODOS";
         if (calidad == null) calidad = "TODOS";
 
-        List<Produccion> producciones = produccionService.filtrarPorProductoYCalidad(producto, calidad);
+        List<Produccion> producciones = produccionService.filtrarPorProductoCalidadYParcela(producto, calidad, parcelaId);
 
         model.addAttribute("producciones", producciones);
         model.addAttribute("producto", producto);
@@ -41,6 +42,8 @@ public class ProduccionController {
         model.addAttribute("totalKilos", produccionService.calcularTotalKilos(producciones));
         model.addAttribute("productos", Producto.values());
         model.addAttribute("calidades", Calidad.values());
+        model.addAttribute("parcelas", parcelaService.listarTodas());
+        model.addAttribute("parcelaId", parcelaId);
 
         return "producciones/lista";
     }

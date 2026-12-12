@@ -59,6 +59,15 @@
                                     </option>
                                 </select>
                             </div>
+                            <div class="col-sm-4 col-lg-3">
+                                <label for="parcelaId" class="form-label">Parcela</label>
+                                <select class="form-control" id="parcelaId" name="parcelaId">
+                                    <option value="">Todas las parcelas</option>
+                                    <option th:each="p : ${parcelas}" th:value="${p.id}" th:text="${p.nombre}"
+                                            th:selected="${p.id == parcelaId}">
+                                    </option>
+                                </select>
+                            </div>
                             <div class="col-auto">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="bi bi-search me-1"></i>Buscar
