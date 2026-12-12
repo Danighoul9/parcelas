@@ -9,6 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import java.util.List;
 
 public interface ProduccionRepository extends JpaRepository<Produccion, Long> {
+    //EntityGraph para evitar el problema de N+1 al cargar la relación ManyToOne con Parcela
 
     @EntityGraph(attributePaths = "parcela")
     List<Produccion> findAllByOrderByFechaRecoleccionDesc();
@@ -28,6 +29,7 @@ public interface ProduccionRepository extends JpaRepository<Produccion, Long> {
 
     @EntityGraph(attributePaths = "parcela")
     List<Produccion> findByParcelaIdOrderByFechaRecoleccionDesc(Long parcelaId);
+     // Relacion ManyToOne con la clase Parcela metodos para buscar producciones por parcela
 
     long countByParcelaId(Long parcelaId);
 
