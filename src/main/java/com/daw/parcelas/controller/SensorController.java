@@ -31,18 +31,22 @@ public class SensorController {
 
     @GetMapping
     public String getAllSensors(@RequestParam(required = false) String q,
-                                @RequestParam(required = false) String tipo, Model model) {
+                                @RequestParam(required = false) String tipo,
+                                @RequestParam(required = false) Long parcelaId,
+                                Model model) {
         //Obtener los sensores
         if (q == null) q = "";
         if (tipo == null) tipo = "TODOS";
 
-        var sensors = sensorService.getAllSensorsByNameAndTipo(q, tipo);
+        var sensors = sensorService.getAllSensorsByNameTipoAndParcelaId(q, tipo, parcelaId);
         //Pasárselos a la vista
         model.addAttribute("sensors", sensors);
         var tipos = TipoSensor.values();
         model.addAttribute("tipos", tipos);
         model.addAttribute("q", q);
         model.addAttribute("tipo", tipo);
+        model.addAttribute("parcelas", parcelaService.listarTodas());
+        model.addAttribute("parcelaId", parcelaId);
         return "sensores/lista";
     }
 
@@ -50,8 +54,8 @@ public class SensorController {
     public String getSensorById(@PathVariable Long id, Model model) {
         var sensor = sensorService.getSensorById(id);
         model.addAttribute("sensor", sensor);
-            model.addAttribute("numeroLecturas", sensorService.contarLecturas(id));//Añadimos el numero de lecturas a la vista
-            model.addAttribute("ultimaLectura",
+        model.addAttribute("numeroLecturas", sensorService.contarLecturas(id));//Añadimos el numero de lecturas a la vista
+        model.addAttribute("ultimaLectura",
                 sensorService.obtenerUltimaLectura(id).orElse(null));//Añadimos la ultima lectura a la vista, si no hay ninguna se pasa null
         return "sensores/detalle";
     }
@@ -86,6 +90,12 @@ public class SensorController {
     public String saveSensor(@Valid Sensor sensor, BindingResult errors,
                              @RequestParam("parcelaId") Long parcelaId,
                              Model model) {
+
+        //Transformar el código a mayúsculas
+        if (sensor.getCodigo() != null) {
+            sensor.setCodigo(sensor.getCodigo().toUpperCase());
+        }
+
         // Validar si el código del sensor ya está en uso, excluyendo el sensor actual si se está editando
         if (sensorService.codigoEnUso(sensor.getCodigo(), sensor.getId())) {
             errors.rejectValue("codigo", "sensor.codigo.duplicado",
@@ -131,7 +141,7 @@ public class SensorController {
         } else {
             model.addAttribute("sensor", sensorService.getSensorById(id));
             model.addAttribute("lecturas", sensorService.findAllLecturasBySensorIdBetweenFechaHora(
-                                                                     id, start, end, pageable));
+                    id, start, end, pageable));
         }
 
         return "lecturas/lista";
