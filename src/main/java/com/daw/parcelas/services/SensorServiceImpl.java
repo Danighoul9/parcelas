@@ -36,12 +36,22 @@ public class SensorServiceImpl implements SensorService {
         return sensorRepository.findAll();
     }
 
+
     @Override
-    public List<Sensor> getAllSensorsByNameAndTipo(String name, String tipo) {
-        if (tipo.equals("TODOS")) {
-            return sensorRepository.findAllByNameContainingIgnoreCase(name);
+    public List<Sensor> getAllSensorsByNameTipoAndParcelaId(String name, String tipo, Long parcelaId) {
+
+        if (parcelaId == null) {
+            if ("TODOS".equals(tipo)) {
+                return sensorRepository.findAllByNameContainingIgnoreCase(name);
+            } else {
+                return sensorRepository.findAllByNameContainingIgnoreCaseAndTipoEquals(name, TipoSensor.valueOf(tipo));
+            }
         } else {
-            return sensorRepository.findAllByNameContainingIgnoreCaseAndTipoEquals(name, TipoSensor.valueOf(tipo));
+            if ("TODOS".equals(tipo)) {
+                return sensorRepository.findAllByNameContainingIgnoreCaseAndParcelaId(name, parcelaId);
+            } else {
+                return sensorRepository.findAllByNameContainingIgnoreCaseAndTipoEqualsAndParcelaId(name, TipoSensor.valueOf(tipo), parcelaId);
+            }
         }
     }
 

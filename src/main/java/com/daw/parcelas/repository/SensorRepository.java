@@ -9,9 +9,15 @@ import java.util.Optional;
 
 public interface SensorRepository extends JpaRepository<Sensor, Long> {
 
+    //Filtros para buscar sensores por nombre, tipo y parcela
     public List<Sensor> findAllByTipoEquals(TipoSensor tipoSensor);
     public List<Sensor> findAllByNameContainingIgnoreCase(String name);
-    public List<Sensor> findAllByNameContainingIgnoreCaseAndTipoEquals(String name, TipoSensor tipo);
+    List<Sensor> findAllByNameContainingIgnoreCaseAndTipoEquals(String name, TipoSensor tipo);
+
+    //Añadimos tambien la parcela ahora
+    public List<Sensor> findAllByParcelaId(Long parcelaId);
+    List<Sensor> findAllByNameContainingIgnoreCaseAndParcelaId(String name, Long parcelaId);
+    public List<Sensor> findAllByNameContainingIgnoreCaseAndTipoEqualsAndParcelaId(String name, TipoSensor tipo, Long parcelaId);
 
     // Relacion ManyToOne con la clase Parcela metodos para buscar sensores por parcela
     List<Sensor> findByParcelaIdOrderByCodigoAsc(Long parcelaId);
