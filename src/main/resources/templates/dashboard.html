@@ -22,11 +22,14 @@
                                           kg=${#numbers.formatDecimal(kilosTotales, 1, 'POINT', 2, 'COMMA')} + ' kg'">
 
               <div th:replace="~{fragments/comunes :: tarjeta('Parcelas', ${totalParcelas}, 'bi-map', 'success')}"></div>
+              <div th:replace="~{fragments/comunes :: tarjeta('Sensores', ${totalSensores}, 'bi-broadcast-pin', 'warning')}"></div>
+              <div th:replace="~{fragments/comunes :: tarjeta('Lecturas registradas', ${totalLecturas}, 'bi-graph-up-arrow', 'success')}"></div>
               <div th:replace="~{fragments/comunes :: tarjeta('Superficie total', ${ha}, 'bi-bounding-box', 'primary')}"></div>
               <div th:replace="~{fragments/comunes :: tarjeta('Kilos producidos', ${kg}, 'bi-basket3', 'warning')}"></div>
               <div th:replace="~{fragments/comunes :: tarjeta('Calidad Extra', ${totalExtra}, 'bi-star', 'success')}"></div>
               <div th:replace="~{fragments/comunes :: tarjeta('Calidad Primera', ${totalPrimera}, 'bi-award', 'primary')}"></div>
               <div th:replace="~{fragments/comunes :: tarjeta('Calidad Segunda', ${totalSegunda}, 'bi-box', 'warning')}"></div>
+
 
               <section class="mt-4">
                 <h2 class="h4 mb-3">Últimas 5 producciones</h2>

@@ -11,6 +11,8 @@ public interface ParcelaRepository extends JpaRepository<Parcela, Long> {
     //EXTRA 3- Listar parcelas ordenadas por nombre
     List<Parcela> findAllByOrderByNombreAsc();
 
+    List<Parcela> findAllByNombreContainingIgnoreCase(String nombre);
+
     // Para el filtrado de parcelar por nombre y tipo de cultivo
     public List<Parcela> findAllByNombreContainingIgnoreCaseAndTipoCultivoEquals(String nombre, TipoCultivo tipoCultivo);
 }

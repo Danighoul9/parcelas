@@ -34,6 +34,12 @@
                         <span th:text="${produccion.cantidadKg}"></span> kg
                     </p>
 
+                    <p class="card-text mb-2">
+                        <strong>Parcela:</strong>
+                        <a th:href="@{/parcelas/{id}(id=${produccion.parcela.id})}"
+                           th:text="${produccion.parcela.nombre}"></a>
+                    </p>
+
                     <p class="card-text mb-4">
                         <strong>Fecha:</strong>
                         <span th:text="${#temporals.format(produccion.fechaRecoleccion, 'dd/MM/yyyy')}"></span>

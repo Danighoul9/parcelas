@@ -4,16 +4,23 @@ import com.daw.parcelas.model.Parcela;
 import com.daw.parcelas.model.TipoCultivo;
 import com.daw.parcelas.repository.ParcelaRepository;
 import com.daw.parcelas.exceptions.RecursoNoEncontradoException;
+import com.daw.parcelas.repository.ProduccionRepository;
+import com.daw.parcelas.repository.SensorRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 @Service
-
+@Transactional(readOnly = true)
 public class ParcelaServiceImpl implements ParcelaService {
     private final ParcelaRepository ParcelaRepository;
+    private final SensorRepository sensorRepository;
+    private final ProduccionRepository produccionRepository;
 
-    public ParcelaServiceImpl(ParcelaRepository parcelaRepository) {
+    public ParcelaServiceImpl(ParcelaRepository parcelaRepository, SensorRepository sensorRepository, ProduccionRepository produccionRepository) {
         this.ParcelaRepository = parcelaRepository;
+        this.sensorRepository = sensorRepository;
+        this.produccionRepository = produccionRepository;
     }
 
 
@@ -33,15 +40,23 @@ public class ParcelaServiceImpl implements ParcelaService {
 
     //Guarda una parcela en la base de datos
     @Override
+    @Transactional
     public Parcela guardar(Parcela parcela) {
         return ParcelaRepository.save(parcela);
     }
 
-    //Elimina una parcela por su ID
+    //Elimina una parcela por su ID con metodo transaccional
     @Override
+    @Transactional
     public void eliminar(Long id) {
-        ParcelaRepository.deleteById(id);
-
+        Parcela parcela = buscarPorId(id);
+        long sensores = sensorRepository.countByParcelaId(id);
+        long producciones = produccionRepository.countByParcelaId(id);
+        if (sensores > 0 || producciones > 0) {
+            throw new IllegalStateException("No se puede eliminar «%s»: tiene %d sensor(es) y %d producción(es) asociados"
+                    .formatted(parcela.getNombre(), sensores, producciones));
+        }
+        ParcelaRepository.delete(parcela);
     }
 
     // EXTRA 1: Calcula la superficie total de todas las parcelas
@@ -63,11 +78,7 @@ public class ParcelaServiceImpl implements ParcelaService {
     public List<Parcela> filtrarParcelasPorNombreYTipo(String nombre, String tipo) {
         // Si el tipo es "TODOS", devolvemos todas las parcelas que contengan el nombre, ignorando mayúsculas y minúsculas
         if ("TODOS".equals(tipo)) {
-            return ParcelaRepository.findAll().stream()
-                    .filter(parcela -> parcela.getNombre()
-                            .toLowerCase()
-                            .contains(nombre.toLowerCase()))
-                    .toList();
+            return ParcelaRepository.findAllByNombreContainingIgnoreCase(nombre);
             // Si el tipo no es "TODOS", devolvemos las parcelas que contengan el nombre y coincidan con el tipo de cultivo
         }else {
             return ParcelaRepository.findAllByNombreContainingIgnoreCaseAndTipoCultivoEquals(nombre, TipoCultivo.valueOf(tipo));

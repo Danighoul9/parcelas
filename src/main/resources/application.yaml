@@ -7,19 +7,15 @@ spring:
     username: "${SPRING_DATASOURCE_USERNAME:usuario}"
     password: "${SPRING_DATASOURCE_PASSWORD:usuario}"
 
-  # Esto de sql.init.mode:always es para que la base de datos lea siempre el archivo sql
-  # una vez ya esten insertados los datos lo ponemos en never
-  #sql:
-   # init:
-    #  mode: never
-  #Lo comentamos porque primero tiene que crearse la base de datos y luego ya se puede inicializar con los datos,
-  #entonces seguiriamos las instrucciones de arriba.
+  sql:
+    init:
+      mode: always
 
   jpa:
+    defer-datasource-initialization: true
     hibernate:
-      ddl-auto: update
+      ddl-auto: create-drop
     show-sql: true
     properties:
       hibernate:
-       format_sql: true
-
+        format_sql: true

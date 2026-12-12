@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
 
-<head th:replace="~{fragments/layout :: head('Panel')}">
+<head th:replace="~{fragments/layout :: head('Producciones')}">
     <title>Panel | AgroMonitor</title>
 </head>
 
@@ -16,7 +16,7 @@
     <main class="agro-main" id="contenido">
         <div class="agro-contenido">
 
-            <div th:replace="~{fragments/layout :: header-main('Panel de la explotación')}"></div>
+            <div th:replace="~{fragments/layout :: header-main('Producciones')}"></div>
             <div class="row g-4">
                 <div class="col-12">
                 <div class="py-4">
@@ -59,6 +59,15 @@
                                     </option>
                                 </select>
                             </div>
+                            <div class="col-sm-4 col-lg-3">
+                                <label for="parcelaId" class="form-label">Parcela</label>
+                                <select class="form-control" id="parcelaId" name="parcelaId">
+                                    <option value="">Todas las parcelas</option>
+                                    <option th:each="p : ${parcelas}" th:value="${p.id}" th:text="${p.nombre}"
+                                            th:selected="${p.id == parcelaId}">
+                                    </option>
+                                </select>
+                            </div>
                             <div class="col-auto">
                                 <button type="submit" class="btn btn-primary">
                                     <i class="bi bi-search me-1"></i>Buscar
@@ -71,20 +80,23 @@
                 <table class="table table-hover align-middle mb-3 table-agro"
                        style="table-layout: fixed;">
                     <colgroup>
-                        <col style="width: 16%;">
-                        <col style="width: 20%;">
+                        <col style="width: 14%;">
                         <col style="width: 17%;">
-                        <col style="width: 16%;">
-                        <col style="width: 23%;">
+                        <col style="width: 17%;">
+                        <col style="width: 14%;">
+                        <col style="width: 14%;">
+                        <col style="width: 24%;">
                     </colgroup>
 
                     <thead class="table-success">
                     <tr>
                         <th>FECHA</th>
                         <th>PRODUCTO</th>
+                        <th>PARCELA</th>
                         <th>CANTIDAD</th>
                         <th>CALIDAD</th>
                         <th>ACCIONES</th>
+
                     </tr>
                     </thead>
                     <tbody>
@@ -96,6 +108,12 @@
                             <a th:href="@{/producciones/{id}(id=${produccion.id})}"
                                th:text="${produccion.getProducto().getEtiqueta()}"
                                class="enlace-cultivo fw-semibold text-decoration-none"></a>
+                        </td>
+
+                        <td>
+                            <a th:href="@{/parcelas/{id}(id=${produccion.parcela.id})}"
+                               th:text="${produccion.parcela.nombre}"
+                               class="fw-semibold text-decoration-none"></a>
                         </td>
                         <td>
                             <span th:text="${produccion.getCantidadKg()}"></span> kg
@@ -137,6 +155,7 @@
                             Total:
                             <span th:text="${totalKilos}"></span> kg
                         </td>
+                        <td></td>
                         <td></td>
                     </tr>
                     </tfoot>

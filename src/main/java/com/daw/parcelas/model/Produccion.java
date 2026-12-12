@@ -37,4 +37,12 @@ public class Produccion {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Calidad calidad;
+
+
+    // Relacion ManyToOne con la clase Parcela
+    // NO ponemos el notNull porque al crear una produccion no se le asigna parcela
+    //@NotNull(message = "{produccion.parcela.obligatoria}")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "parcela_id", nullable = false)
+    private Parcela parcela;
 }
