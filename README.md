@@ -13,6 +13,8 @@ La aplicación permite:
 - Consultar, crear, editar y eliminar parcelas, y filtrarlas por nombre y tipo de cultivo.
 - Consultar, crear, editar y eliminar sensores, y filtrarlos por nombre y tipo.
 - Registrar y consultar producciones, filtrarlas por producto y calidad, y ver sus datos de detalle.
+- Asociar sensores y producciones a parcelas y consultar esas relaciones desde sus páginas de detalle.
+- Consultar lecturas de sensores con filtros por sensor y fechas, ordenación y paginación.
 - Consultar un panel con el resumen de parcelas y producciones, incluido el historial de las cinco producciones más recientes.
 - Validar los datos introducidos en los formularios y confirmar las operaciones de borrado.
 
@@ -85,7 +87,7 @@ Los filtros reciben parámetros de consulta opcionales. Si no se indican, se mue
 
 | Método | Ruta | Función |
 | :--- | :--- | :--- |
-| `GET` | `/parcelas?q={nombre}&tipo={tipo}` | Lista y filtra parcelas por nombre y tipo de cultivo |
+| `GET` | `/parcelas?q={texto}&tipo={tipo}` | Lista y filtra parcelas por nombre y tipo de cultivo |
 | `GET` | `/parcelas/nueva` | Abre el formulario para crear una parcela |
 | `POST` | `/parcelas` | Crea o actualiza una parcela |
 | `GET` | `/parcelas/{id}` | Muestra el detalle de una parcela |
@@ -96,25 +98,29 @@ Los filtros reciben parámetros de consulta opcionales. Si no se indican, se mue
 
 | Método | Ruta | Función |
 | :--- | :--- | :--- |
-| `GET` | `/sensors?q={nombre}&tipo={tipo}` | Lista y filtra sensores por nombre y tipo |
-| `GET` | `/sensors/new` | Abre el formulario para crear un sensor |
+| `GET` | `/sensors?q={texto}&tipo={tipo}&parcelaId={id}` | Lista y filtra sensores por texto, tipo y parcela (parámetros opcionales) |
+| `GET` | `/sensors/new` o `/sensors/new?parcela={id}` | Abre el formulario para crear un sensor; la parcela es opcional en la URL y, si se indica, queda preseleccionada. Sin ese parámetro, se puede elegir en el formulario |
 | `POST` | `/sensors` | Crea o actualiza un sensor |
 | `GET` | `/sensors/{id}` | Muestra el detalle de un sensor |
 | `GET` | `/sensors/update/{id}` | Abre el formulario para editar un sensor |
 | `POST` | `/sensors/delete/{id}` | Elimina un sensor |
+| `GET` | `/sensors/lecturas` | Muestra las lecturas de todos los sensores o de uno concreto |
+| `GET` | `/sensors/lecturas?id={sensorId}&start={fecha-hora}&end={fecha-hora}` | Filtra las lecturas de un sensor por intervalo de fechas |
 
 ### Producciones
 
 | Método | Ruta | Función |
 | :--- | :--- | :--- |
-| `GET` | `/producciones?producto={producto}&calidad={calidad}` | Lista y filtra producciones por producto y calidad |
-| `GET` | `/producciones/nueva` | Abre el formulario para registrar una producción |
+| `GET` | `/producciones?producto={producto}&calidad={calidad}&parcelaId={id}` | Lista y filtra producciones por producto, calidad y parcela (parámetros opcionales) |
+| `GET` | `/producciones/nueva?parcela={id}` | Abre el formulario para registrar una producción; puede preseleccionar una parcela |
 | `POST` | `/producciones` | Crea o actualiza una producción |
 | `GET` | `/producciones/{id}` | Muestra el detalle de una producción |
 | `GET` | `/producciones/{id}/editar` | Abre el formulario para editar una producción |
 | `POST` | `/producciones/eliminar/{id}` | Elimina una producción |
 
-Ejemplos de filtros: `/parcelas?q=olivar&tipo=OLIVAR`, `/sensors?tipo=HUMEDAD` y `/producciones?producto=ACEITUNA&calidad=EXTRA`. Los valores disponibles dependen de las opciones de cada formulario.
+Las lecturas se paginan con los parámetros habituales `page` y `size`; por defecto se muestran 20 por página, ordenadas por fecha y hora descendente. Para filtrar por fechas hay que indicar `id`, `start` y `end`; las fechas usan el formato `yyyy-MM-dd'T'HH:mm:ss`.
+
+Ejemplos: `/parcelas?q=olivar&tipo=OLIVAR`, `/sensors?tipo=HUMEDAD&parcelaId=1`, `/producciones?producto=ACEITUNA&calidad=EXTRA&parcelaId=1` y `/sensors/lecturas?id=1&start=2026-10-01T00:00:00&end=2026-10-02T00:00:00`. Los valores de tipo, producto y calidad dependen de las opciones de cada formulario.
 
 ## Trabajo realizado
 
@@ -147,6 +153,15 @@ El proyecto se desarrolló en pareja utilizando GitHub y haciendo PR (pull reque
 - **Mensajes:**
   - Creación de los archivos `messages.properties` para los textos de la aplicación.
 
+#### Parte 3
+- **Relaciones y consultas:**
+  - Incorporación de las relaciones entre parcelas, sensores, producciones y lecturas para consultar los elementos asociados a cada parcela.
+  - Añadido el filtrado de producciones por parcela, además de los filtros de producto y calidad.
+- **Lecturas y rendimiento:**
+  - Añadidas consultas paginables para listar lecturas y filtrarlas por sensor y fechas, integradas con el servicio y el controlador de sensores.
+  - Aplicación de transacciones en operaciones de guardado y borrado; el borrado de una parcela comprueba que no tenga sensores o producciones asociados.
+- **Validaciones y formularios:**
+  - Control de códigos de sensor duplicados y ajuste de los formularios numéricos para admitir hasta dos decimales.
 
 ### Mirian González Rodríguez
 #### Parte 1
@@ -172,3 +187,41 @@ El proyecto se desarrolló en pareja utilizando GitHub y haciendo PR (pull reque
   - Incorporación del recuento de parcelas y de las estadísticas de producción en el panel.
 - **Mensajes:**
   - Creación de los archivos `messages.properties` en colaboración con Daniel.
+
+#### Parte 3
+- **Lecturas de sensores:**
+  - Creación de la entidad `Lectura`, su repositorio y las consultas necesarias para consultar y eliminar las lecturas asociadas a un sensor.
+  - Generación inicial de 1.000 lecturas de ejemplo, repartidas entre los sensores, y creación de la vista paginada de lecturas con un fragmento reutilizable de paginación.
+- **Relaciones y vistas:**
+  - Asociación de sensores y producciones a parcelas y visualización de estos elementos en el detalle de cada parcela.
+  - Incorporación de enlaces entre parcelas, sensores y producciones, y mejoras en el detalle de sensores para mostrar el número y la última lectura.
+- **Filtros y rendimiento:**
+  - Añadido el filtrado de sensores por parcela, además de por texto y tipo.
+  - Uso de `EntityGraph` en las consultas de listados para cargar las relaciones necesarias y evitar consultas N+1.
+
+## Preguntas de revisión
+
+### 1. ¿Por qué todas las relaciones `@ManyToOne` son `LAZY`? ¿Qué problema introduce y cómo lo hemos resuelto?
+
+Usamos `LAZY` para no cargar relaciones que no necesitamos y así evitar consultas y datos innecesarios.
+El problema es que puede fallar el acceso a una relación cuando la sesión ya está cerrada, o generar consultas N+1 en los listados.
+Para evitarlo, cargamos con `@EntityGraph` las relaciones que sí necesitamos mostrar.
+
+### 2. ¿Por qué `Sensor` no tiene una `List<Lectura>`?
+
+Sensor no tiene una `List<Lectura>` porque basta con la relación `@ManyToOne` desde `Lectura` hacia `Sensor`.
+Consultamos las lecturas con `LecturaRepository` y, al borrar un sensor, las eliminamos explícitamente dentro de la misma transacción.
+
+### 3. ¿Qué pasaría si quitáramos `@Transactional` del método que elimina un sensor?
+
+Primero borramos sus lecturas y después el sensor. Sin `@Transactional`, podría borrarse solo una parte si ocurre un error.
+Con la transacción, ambos borrados se guardan juntos o se deshacen juntos.
+
+### 4. ¿Por qué la paginación de las lecturas válidas se hace en memoria y la del listado general en la base de datos?
+
+La pregunta compara filtrar primero las lecturas válidas y paginarlas en memoria con paginar el listado general directamente en la base de datos.
+En nuestro proyecto no hemos implementado ese filtro de lecturas válidas: sí añadimos el listado paginado y las consultas paginadas por sensor y por intervalo de fechas, usando `Pageable` en el repositorio.
+Así, en lo que hicimos nosotros, tanto el listado general como esas consultas se filtran y paginan desde la base de datos.
+Por lo tanto la respuesta a esta pregunta no la tenemos muy clara.
+
+**Autores:** Daniel Díaz Campoy y Mirian González Rodríguez.

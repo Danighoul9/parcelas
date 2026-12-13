@@ -7,9 +7,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import jakarta.validation.constraints.*;
 
-import java.util.ArrayList;
-import java.util.List;
-
 
 @Entity(name = "sensors")
 @Getter
@@ -62,9 +59,5 @@ public class Sensor {
     @Column(nullable = false, unique = true, length = 20)
     private String codigo;
 
-
-    // Relacion OneToMany con la clase Lectura
-    @OneToMany(mappedBy = "sensor", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Lectura> lecturas;
 
 }
