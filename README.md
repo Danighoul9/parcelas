@@ -199,6 +199,24 @@ El proyecto se desarrolló en pareja utilizando GitHub y haciendo PR (pull reque
   - Añadido el filtrado de sensores por parcela, además de por texto y tipo.
   - Uso de `EntityGraph` en las consultas de listados para cargar las relaciones necesarias y evitar consultas N+1.
 
+### PREGUNTAS
+
+### ¿Qué método hemos elegido para generar las lecturas?
+
+Las generamos al iniciar la aplicación mediante `GeneradorLecturas`, que implementa `CommandLineRunner`.
+Si ya hay lecturas guardadas, no se generan más. Si no las hay, se crean 1.000 y se reparten entre los sensores; con los cinco sensores iniciales,
+corresponden 200 a cada uno, con una hora de diferencia entre lecturas.
+
+### ¿Cuántas anomalías hemos sembrado por sensor y cuántas detecta el IQR?
+
+Hemos puesto una lectura anómala por cada sensor. Como tenemos cinco sensores, hay cinco anomalías en total.
+No hemos hecho la detección con IQR.
+
+### ¿Hemos utilizado asistentes de IA?
+
+Sí. Hemos usado el modo *ask* para resolver dudas pequeñas.
+Además, el archivo `GeneradorLecturas.java` fue generado completamente por la IA, el cual despues de su generación estuvimos intentado comprender.
+
 ## Preguntas de revisión
 
 ### 1. ¿Por qué todas las relaciones `@ManyToOne` son `LAZY`? ¿Qué problema introduce y cómo lo hemos resuelto?
