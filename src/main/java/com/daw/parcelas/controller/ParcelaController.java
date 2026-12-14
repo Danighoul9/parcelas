@@ -65,7 +65,6 @@ public class ParcelaController {
         return "parcelas/lista"; // → templates/parcelas/lista.html
     }
 
-
     //PARTE DE MIRIAN GONZÁLEZ RODRÍGUEZ
 
     @GetMapping("/nueva")

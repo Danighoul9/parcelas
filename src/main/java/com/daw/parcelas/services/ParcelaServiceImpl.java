@@ -45,6 +45,7 @@ public class ParcelaServiceImpl implements ParcelaService {
         return ParcelaRepository.save(parcela);
     }
 
+
     //Elimina una parcela por su ID con metodo transaccional
     @Override
     @Transactional
