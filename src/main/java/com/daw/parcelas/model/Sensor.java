@@ -6,6 +6,9 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 import jakarta.validation.constraints.*;
+import org.springframework.format.annotation.DateTimeFormat;
+
+import java.time.LocalDate;
 
 
 @Entity(name = "sensors")
@@ -43,6 +46,12 @@ public class Sensor {
 
     @NotNull(message = "{sensor.longitud.obligatoria}")
     private Double longitud;
+
+    @NotNull(message = "{sensor.fechaInstalacion.obligatoria}")
+    @PastOrPresent(message = "{sensor.fechaInstalacion.futura}")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    @Column(name = "fecha_instalacion", nullable = false)
+    private LocalDate fechaInstalacion;
 
 
     // Relacion ManyToOne con la clase Parcela

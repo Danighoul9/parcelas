@@ -61,7 +61,7 @@
                                 <option th:each="p : ${parcelas}"
                                         th:value="${p.id}"
                                         th:text="${p.nombre}"
-                                        th:selected="${p.id == parcelaFijada}">
+                                        th:selected="${produccion.parcela != null and produccion.parcela.id == p.id}">
                                 </option>
                             </select>
                             <!-- El navegador no envía campos deshabilitados; este hidden envía el ID al guardar -->
