@@ -15,6 +15,7 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 @Controller
@@ -63,6 +64,8 @@ public class SensorController {
     @GetMapping("/new")
     public String newSensor(@RequestParam(required = false) Long parcela, Model model) {
         Sensor sensor = new Sensor();
+
+        sensor.setFechaInstalacion(LocalDate.now());
 
         if (parcela != null) {
             sensor.setParcela(parcelaService.buscarPorId(parcela));

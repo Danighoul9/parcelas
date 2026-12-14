@@ -44,7 +44,7 @@ public class Parcela {
     private TipoCultivo tipoCultivo;
 
     // Relacion OneToMany con la clase Produccion
-    @OneToMany(mappedBy = "parcela", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "parcela")
     private List<Produccion> producciones = new ArrayList<>();
 
     // Relacion OneToMany con la clase Sensor

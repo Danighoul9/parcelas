@@ -62,6 +62,11 @@
                         </select>
                     </div>
 
+                    <div class="mb-3">
+                        <label for="fechaInstalacion" class="form-label">Fecha de instalación</label>
+                        <input type="date" class="form-control form-control-lg"
+                               id="fechaInstalacion" th:field="*{fechaInstalacion}" required>
+                    </div>
 
                     <!-- Código del sensor -->
                     <div class="mb-3">
@@ -79,7 +84,7 @@
                             <option th:each="p : ${parcelas}"
                                     th:value="${p.id}"
                                     th:text="${p.nombre}"
-                                    th:selected="${p.id == parcelaFijada}">
+                                    th:selected="${sensor.parcela != null and sensor.parcela.id == p.id}">
                             </option>
                         </select>
                         <!-- El navegador no envía campos deshabilitados; este hidden envía el ID al guardar -->
