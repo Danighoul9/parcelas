@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Lo que Spring Security guarda en el SecurityContext (y, por tanto, en la sesión HTTP)
@@ -40,6 +41,17 @@ public class UsuarioPrincipal implements UserDetails, CredentialsContainer {
     public Long getId() { return id; }
     public String getNombre() { return nombre; }
     public String getRol() { return rol; }
+    public String getIniciales() {
+        String[] palabras = nombre == null ? new String[0] : nombre.trim().split("\\s+");
+        if (palabras.length == 0 || palabras[0].isBlank()) {
+            return "";
+        }
+        String primera = palabras[0].substring(0, 1);
+        String ultima = palabras.length > 1
+                ? palabras[palabras.length - 1].substring(0, 1)
+                : "";
+        return (primera + ultima).toUpperCase(Locale.ROOT);
+    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

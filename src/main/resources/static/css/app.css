@@ -164,8 +164,28 @@ h1, h2, h3, h4, h5 {
   background: var(--agro-tierra);
   box-shadow: 0 0 0 2px var(--agro-verde-oscuro);
 }
-.btn-nav-avatar { background: transparent; }
+.btn-nav-avatar {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  width: auto;
+  min-width: 2.25rem;
+  height: auto;
+  min-height: 2.25rem;
+  padding: .2rem .55rem;
+  background: transparent;
+}
 .btn-nav-avatar::after { display: none; }
+.usuario-saludo {
+  display: inline-block;
+  max-width: clamp(5rem, 18vw, 14rem);
+  overflow: hidden;
+  color: #fff;
+  font-size: .9rem;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .avatar {
   display: grid;
   place-items: center;

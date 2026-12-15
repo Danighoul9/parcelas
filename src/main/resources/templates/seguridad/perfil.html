@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Mi perfil')}">
+    <title>Mi perfil | AgroMonitor</title>
+</head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<div class="agro-shell">
+    <aside th:replace="~{fragments/layout :: sidebar('panel')}"></aside>
+
+    <main class="agro-main" id="contenido">
+        <div class="agro-contenido">
+            <div th:replace="~{fragments/layout :: header-main('Mi perfil')}"></div>
+
+            <section class="agro-card" style="max-width: 42rem">
+                <div class="agro-card-body">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <span class="avatar" style="width: 3.5rem; height: 3.5rem; font-size: 1.1rem"
+                              th:text="${usuario.iniciales}">US</span>
+                        <div>
+                            <h2 class="h4 mb-1" th:text="${usuario.nombre}">Nombre completo</h2>
+                            <span class="text-secondary" th:text="|@${usuario.username}|">@usuario</span>
+                        </div>
+                    </div>
+
+                    <dl class="row mb-0">
+                        <dt class="col-sm-4">Nombre completo</dt>
+                        <dd class="col-sm-8" th:text="${usuario.nombre}">Nombre</dd>
+                        <dt class="col-sm-4">Nombre de usuario</dt>
+                        <dd class="col-sm-8" th:text="${usuario.username}">usuario</dd>
+                        <dt class="col-sm-4">Rol</dt>
+                        <dd class="col-sm-8" th:text="${usuario.rol}">USER</dd>
+                    </dl>
+                </div>
+            </section>
+
+            <footer th:replace="~{fragments/layout :: footer}"></footer>
+        </div>
+    </main>
+</div>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Acceso denegado')}"></head>
+<body>
+
+<header th:replace="~{fragments/layout :: navbar}"></header>
+
+<main class="container py-5" style="max-width: 42rem" id="contenido">
+    <section class="agro-card">
+        <div class="agro-card-body text-center py-5">
+            <div class="display-4 text-warning mb-3" aria-hidden="true">
+                <i class="bi bi-shield-lock"></i>
+            </div>
+            <h1 class="agro-titulo">Acceso denegado</h1>
+            <p class="text-secondary mb-4">
+                No tienes permisos para acceder a esta página.
+            </p>
+            <a th:href="@{/}" class="btn btn-agro">Volver al panel</a>
+        </div>
+    </section>
+</main>
+
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

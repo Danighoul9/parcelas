@@ -44,5 +44,12 @@ public class Usuario {
     private LocalDateTime fechaAlta = LocalDateTime.now();
 
 
+    public Usuario(String username, String password, String nombre, Rol rol) {
+        this.username = username;
+        this.password = password;
+        this.nombre = nombre;
+        this.rol = rol;
+    }
+
 
 }
