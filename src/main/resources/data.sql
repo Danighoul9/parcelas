@@ -1,21 +1,22 @@
+
 -- Parcela
-INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-VALUES ('Los Llanos', 'Cuevas del Almanzora', 12.50, 'OLIVAR');
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo, usuario_id)
+VALUES ('Los Llanos', 'Cuevas del Almanzora', 12.50, 'OLIVAR', 1);
 
-INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-VALUES ('Cortijo Alto', 'Huércal-Overa', 8.75, 'ALMENDRO');
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo, usuario_id)
+VALUES ('Cortijo Alto', 'Huércal-Overa', 8.75, 'ALMENDRO', 1);
 
-INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-VALUES ('El Saltador', 'Pulpí', 3.20, 'LECHUGAS');
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo, usuario_id)
+VALUES ('El Saltador', 'Pulpí', 3.20, 'LECHUGAS', 1);
 
-INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-VALUES ('Vega del Antas', 'Vera', 5.00, 'CITRICOS');
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo, usuario_id)
+VALUES ('Vega del Antas', 'Vera', 5.00, 'CITRICOS', 1);
 
-INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-VALUES ('Loma de Zurgena', 'Zurgena', 15.30, 'PISTACHO');
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo, usuario_id)
+VALUES ('Loma de Zurgena', 'Zurgena', 15.30, 'PISTACHO', 1);
 
-INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo)
-VALUES ('La Ballabona', 'Antas', 4.10, 'VINEDO');
+INSERT INTO parcela (nombre, ubicacion, superficie, tipo_cultivo, usuario_id)
+VALUES ('La Ballabona', 'Antas', 4.10, 'VINEDO', 1);
 
 -- Sensores
 INSERT INTO sensors (name, model, unidad_medida, estado, tipo_sensor, latitud, longitud, parcela_id, codigo, fecha_instalacion)

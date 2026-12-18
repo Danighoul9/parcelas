@@ -51,4 +51,9 @@ public class Parcela {
     @OneToMany(mappedBy = "parcela")
     private List<Sensor> sensores = new ArrayList<>();
 
+    // Relacion ManyToOne con la clase Usuario, cada parcela pertenece a un usuario
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "usuario_id", nullable = false)
+    private Usuario usuario;
+
 }
