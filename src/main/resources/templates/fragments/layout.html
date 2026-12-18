@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org">
+<html lang="es" data-bs-theme="dark" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 
 <!--
   ============================================================
@@ -66,15 +67,32 @@
           <i class="bi bi-moon icono-luna" aria-hidden="true"></i>
         </button>
         <div class="dropdown">
-          <button class="btn-nav btn-nav-avatar dropdown-toggle-split" type="button"
-                  data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menú de usuario">
-            <span class="avatar">AG</span>
-          </button>
+          <a href="#" class="d-flex align-items-center gap-2 text-decoration-none text-white dropdown-toggle"
+             data-bs-toggle="dropdown" aria-expanded="false" aria-label="Menú de usuario">
+            <div sec:authorize="isAuthenticated()">
+              Hola, <span sec:authentication="name">usuario</span>
+            </div>
+            <div sec:authorize="isAnonymous()">AgroMonitor</div>
+          </a>
           <ul class="dropdown-menu dropdown-menu-end">
-            <li><a class="dropdown-item" th:href="@{/perfil}" href="#"><i class="bi bi-person me-2"></i>Mi perfil</a></li>
-            <li><a class="dropdown-item" th:href="@{/ajustes}" href="#"><i class="bi bi-gear me-2"></i>Ajustes</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" th:href="@{/cerrar-sesion}" href="#"><i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión</a></li>
+            <li sec:authorize="isAuthenticated()">
+              <a class="dropdown-item" th:href="@{/perfil}">
+                <i class="bi bi-person me-2"></i>Mi perfil
+              </a>
+            </li>
+            <li sec:authorize="isAuthenticated()"><hr class="dropdown-divider"></li>
+            <li sec:authorize="isAuthenticated()">
+              <form th:action="@{/logout}" method="post" class="m-0">
+                <button type="submit" class="dropdown-item">
+                  <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                </button>
+              </form>
+            </li>
+            <li sec:authorize="isAnonymous()">
+              <a class="dropdown-item" th:href="@{/login}">
+                <i class="bi bi-box-arrow-in-right me-2"></i>Iniciar sesión
+              </a>
+            </li>
           </ul>
         </div>
       </div>
